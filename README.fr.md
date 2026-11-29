@@ -22,7 +22,7 @@ de Ribbon et y ajoute sa propre apparence, un chat pour mascotte et le bouton Bu
 | `ribbon-original` | l'apparence d'origine de Ribbon (bandeau brun foncé, orange et jaune, carte du cache, son robot pixel), conservée en hommage |
 
 Dans les deux apparences, **USAGE** plie et déplie la carte du cache, et le bouton **Burn** se trouve au bout
-du bandeau.
+du bandeau. Il affiche une flamme (🔥) plutôt que le mot, pour tenir quelle que soit la police du thème.
 
 Réglages : `look`, `veil`, `burnButton`, `agentBurnPath` (menu de configuration du plugin, ou
 `/plugin configure cadence@cadence` dans une session terminal).

@@ -20,7 +20,7 @@ Ribbon's code and adds its own look, a cat mascot and the Burn button (see [Base
 | `ribbon-original` | Ribbon's original look (dark brown band, orange and yellow, cache card, its pixel robot), kept as a tribute |
 
 In both looks, pressing **USAGE** folds and unfolds the cache card, and the **Burn** button sits at the
-right end of the band.
+right end of the band. It shows a flame (🔥) rather than the word, so it fits whatever the theme's font.
 
 Settings: `look`, `veil`, `burnButton`, `agentBurnPath` (the plugin's config menu, or
 `/plugin configure cadence@cadence` in a terminal session).
