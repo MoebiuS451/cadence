@@ -1,5 +1,7 @@
 [English](README.md) | Français
 
+<img src=".claude-plugin/icon.png" alt="Le chat de Cadence" width="96" align="right">
+
 # cadence
 
 Un mod Claude Code : un bandeau au-dessus du prompt qui montre ce qui reste de vos quotas sur 7 jours et sur
@@ -8,12 +10,16 @@ le prochain message pour le recharger. Un bouton **Burn** ouvre
 [Agent Burn Windows](#1-agent-burn-windows-facultatif-à-installer-dabord) pour l'historique et les graphes
 de projection.
 
+Cadence s'appuie sur [Ribbon](https://github.com/robonuggets/ribbon) de Jay E / RoboNuggets : il part du code
+de Ribbon et y ajoute sa propre apparence, un chat pour mascotte et le bouton Burn (voir
+[Sur la base de Ribbon](#sur-la-base-de-ribbon)).
+
 ## Apparences
 
 | Apparence | Rendu |
 |---|---|
 | `theme-look` (par défaut) | suit votre thème Claude actuel, clair ou sombre : couleurs du thème, voile translucide (`none`, `light`, `medium`) au lieu d'un bandeau plein, dessins du cache recolorés pour le clair et le sombre, dans la police d'Agent Burn Windows (Segoe UI Variable), et une tête de chat animée comme mascotte du cache, endormie quand le cache est froid |
-| `ribbon-original` | Ribbon tel qu'il était livré (bandeau brun foncé, orange et jaune, carte du cache, son robot pixel), quel que soit le thème |
+| `ribbon-original` | l'apparence d'origine de Ribbon (bandeau brun foncé, orange et jaune, carte du cache, son robot pixel), conservée en hommage |
 
 Dans les deux apparences, **USAGE** plie et déplie la carte du cache, et le bouton **Burn** se trouve au bout
 du bandeau.
@@ -45,25 +51,23 @@ claude plugin marketplace add MoebiuS451/cadence
 claude plugin install cadence@cadence
 ```
 
-Ribbon et Cadence dessinent chacun un bandeau : désactiver Ribbon d'abord
-(`claude plugin disable ribbon@robonuggets`), puis ouvrir une nouvelle session.
+Puis ouvrir une nouvelle session.
 
 ## Fonctionnement
 
 Le mod ne calcule et ne télécharge rien : les quotas viennent de Claude Code lui-même (`session.usage()`,
-`session.measure`), comme dans Ribbon. Il ne lit aucun jeton et ne fait aucun appel réseau. Le seul programme
-qu'il lance est PowerShell, quand on appuie sur **Burn**, pour ouvrir, restaurer ou réduire la fenêtre
-d'Agent Burn Windows.
+`session.measure`). Il ne lit aucun jeton et ne fait aucun appel réseau. Le seul programme qu'il lance est
+PowerShell, quand on appuie sur **Burn**, pour ouvrir, restaurer ou réduire la fenêtre d'Agent Burn Windows.
 
-Limites héritées de Ribbon : chaud ou froid se déduit d'une durée de vie supposée du cache de 60 minutes, et
-les coûts viennent d'une table de prix fixe (`hooks/cache-art.ts`). Ce sont des estimations.
+Chaud ou froid se déduit d'une durée de vie supposée du cache de 60 minutes, et les coûts viennent d'une table
+de prix fixe (`hooks/cache-art.ts`). Ce sont des estimations.
 
-## Un fork de Ribbon
+## Sur la base de Ribbon
 
-Cadence est un **fork de [Ribbon](https://github.com/robonuggets/ribbon)** de Jay E / RoboNuggets (MIT,
-version 1.0.0, commit `eecb8f9`). Ribbon n'est plus maintenu depuis le 2026-10-20. Cadence en garde le code
-et l'historique Git et s'en écarte le moins possible : `ribbon-original` est l'apparence de Ribbon, avec USAGE
-à la place du bouton Show / Hide et Burn à son emplacement.
+Cadence est un fork de [Ribbon](https://github.com/robonuggets/ribbon) de Jay E / RoboNuggets (MIT). Ribbon a
+connu une seule version, la 1.0.0 (commit `eecb8f9`), et aucune depuis le 2026-10-20. Cadence en garde le code
+et l'historique Git, et conserve l'apparence de Ribbon sous le nom `ribbon-original`, en hommage : le même
+bandeau, avec USAGE à la place du bouton Show / Hide de Ribbon et Burn à son emplacement.
 
 Agent Burn Windows dérive d'[agent-burn](https://github.com/Melvynx/agent-burn) (Melvynx), lui-même dérivé de
 [ccusage](https://github.com/ccusage/ccusage).
