@@ -299,18 +299,22 @@ export const register: Register = (on, options) => {
         ]
       : [<Text key="left" color={hue} bold>{` ${Math.max(0, TTL_MIN - view.idleMin)}m left`}</Text>]
 
-    const button = Svg ? (
-      <Box key="fold" flexShrink={0} alignItems="flex-start">
-        <Button key="cache-fold" label={open ? 'Hide' : 'Show'} onPress={toggle} />
+    // Cadence: the USAGE label itself folds and unfolds the card, in place of
+    // Ribbon's Show / Hide button (whose spot the Burn button takes).
+    const foldLabel = Svg ? (
+      <Box key="label" flexShrink={0} marginRight={isWide ? 2 : 3}>
+        <Button key="cache-fold" label="USAGE" plain onPress={toggle}>
+          <Text color={TEXT} bold>USAGE</Text>
+        </Button>
       </Box>
-    ) : null
+    ) : label
     const grow = <Box key="grow" flexGrow={1} />
 
     let rows
     if (kind === 'wide') {
       rows = (
         <Box key="row" flexDirection="row" paddingX={1} alignItems="center">
-          {label}
+          {foldLabel}
           {usage}
           {open ? null : (
             <Box key="inline" flexDirection="row" flexShrink={0} marginRight={2} alignItems="center">
@@ -320,14 +324,13 @@ export const register: Register = (on, options) => {
           )}
           {grow}
           {burn}
-          {button}
         </Box>
       )
     } else if (kind === 'stacked') {
       // The cache becomes a third stacked block, the same shape as 7D and 5H.
       rows = (
         <Box key="row" flexDirection="row" paddingX={1}>
-          {label}
+          {foldLabel}
           {usage}
           {open ? null : (
             <Box key="block" flexDirection="column" flexShrink={0} marginRight={2}>
@@ -343,14 +346,13 @@ export const register: Register = (on, options) => {
           )}
           {grow}
           {burn}
-          {button}
         </Box>
       )
     } else {
       // Narrow: the cache gets its own row under the usage blocks.
       rows = [
         <Box key="row" flexDirection="row" paddingX={1}>
-          {label}
+          {foldLabel}
           {usage}
         </Box>,
         <Box key="cache" flexDirection="row" paddingX={1} alignItems="center">
@@ -358,7 +360,6 @@ export const register: Register = (on, options) => {
           {summary}
           {grow}
           {burn}
-          {button}
         </Box>,
       ]
     }

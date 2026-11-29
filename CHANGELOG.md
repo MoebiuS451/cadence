@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3 — 2026-11-29
+
+- The USAGE label folds and unfolds the cache card (a plain button); Ribbon's Show / Hide button is gone and
+  the Burn button takes its place.
+
 ## 0.5.2 — 2026-11-29
 
 - The `ribbon` look is Ribbon as it shipped again: the band is rebuilt from Ribbon's own `register.tsx`

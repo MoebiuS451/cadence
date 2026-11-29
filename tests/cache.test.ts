@@ -32,15 +32,15 @@ test('a warm cache shows Robo, the WARM chip and the minutes left, folded', asyn
   expect(alts).toEqual(['Robo, bobbing', 'WARM'])
   expect(await band.find({ text: ' 42m left' })).toBeDefined()
   expect(await band.find({ key: 'card' })).toBeUndefined()
-  expect((await band.find({ key: 'cache-fold' }))?.props.label).toBe('Show')
+  expect((await band.find({ key: 'cache-fold' }))?.props.label).toBe('USAGE')
 
   await band.press({ key: 'cache-fold' })
   expect(await band.find({ key: 'card' })).toBeDefined()
-  expect((await band.find({ key: 'cache-fold' }))?.props.label).toBe('Hide')
+  expect((await band.find({ key: 'cache-fold' }))?.props.label).toBe('USAGE')
   await band.unmount()
 })
 
-test('a cold cache opens the card with the re-cache price, and Hide folds it to one row', async ($, on) => {
+test('a cold cache opens the card with the re-cache price, and pressing USAGE folds it to one row', async ($, on) => {
   mock.store(on)
   mock.clock(on, { now: NOW })
   on('session.start', ($, e) => ({ cwd: e.cwd }))
