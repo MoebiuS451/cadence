@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.4 — 2026-11-29
+
+- Burn now finds Agent Burn Windows' window even when it is hidden in the notification area, shows it and
+  brings it to the front (Alt tap before SetForegroundWindow, past Windows' foreground lock).
+- USAGE is drawn bold on the desktop (Unicode bold sans-serif capitals; the button keeps the label USAGE).
+
 ## 0.5.3 — 2026-11-29
 
 - The USAGE label folds and unfolds the cache card (a plain button); Ribbon's Show / Hide button is gone and

@@ -27,6 +27,8 @@ import type { LookName, VeilName } from './look'
 // it reads the engine's own figures and draws.
 
 const CELLS = 10
+/** USAGE in Unicode mathematical sans-serif bold capitals. */
+const BOLD_USAGE = '\u{1D5E8}\u{1D5E6}\u{1D5D4}\u{1D5DA}\u{1D5D8}'
 const LOW_AT = 15
 const TIGHT_CELLS = 6
 /** How often the band redraws, so the countdown and the warm-to-cold flip stay current. */
@@ -304,7 +306,9 @@ export const register: Register = (on, options) => {
     const foldLabel = Svg ? (
       <Box key="label" flexShrink={0} marginRight={isWide ? 2 : 3}>
         <Button key="cache-fold" label="USAGE" plain onPress={toggle}>
-          <Text color={TEXT} bold>USAGE</Text>
+          {/* A desktop button draws its text at its own weight; Unicode bold
+              sans-serif letters keep USAGE as heavy as Ribbon's label. */}
+          <Text color={TEXT} bold>{BOLD_USAGE}</Text>
         </Button>
       </Box>
     ) : label

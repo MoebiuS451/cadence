@@ -72,25 +72,61 @@ export const themeSvg = (svg: string): string => {
 export const AGENT_BURN_DEFAULT = '%LOCALAPPDATA%\\Agent Burn Windows\\agent-burn-windows.exe'
 
 /**
- * Toggles Agent Burn Windows: not running or hidden in the tray, it starts it
- * (the app is single-instance, so a start brings the hidden window back);
- * minimized, it restores it in front; shown, it minimizes it. The path travels
- * in an environment variable, so no quoting reaches the script.
+ * Win32 helpers for the toggle. `Find` walks every top-level window of the
+ * process, hidden ones included (Process.MainWindowHandle skips a window hidden
+ * in the notification area). `Front` taps Alt before SetForegroundWindow, the
+ * usual way past Windows' foreground lock for a process started in the background.
+ */
+const WIN32 = [
+  'using System; using System.Runtime.InteropServices; using System.Text;',
+  'public static class CadenceWin {',
+  ' delegate bool EnumProc(IntPtr h, IntPtr l);',
+  ' [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc f, IntPtr l);',
+  ' [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, out uint p);',
+  ' [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h, uint c);',
+  ' [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);',
+  ' [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);',
+  ' [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);',
+  ' [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n);',
+  ' [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);',
+  ' [DllImport("user32.dll")] static extern bool BringWindowToTop(IntPtr h);',
+  ' [DllImport("user32.dll")] static extern void keybd_event(byte k, byte s, uint f, UIntPtr e);',
+  ' public static IntPtr Find(uint pid, string title) {',
+  '  IntPtr exact = IntPtr.Zero; IntPtr any = IntPtr.Zero;',
+  '  EnumWindows(delegate (IntPtr h, IntPtr l) {',
+  '   uint p; GetWindowThreadProcessId(h, out p);',
+  '   if (p != pid || GetWindow(h, 4) != IntPtr.Zero) return true;',
+  '   StringBuilder s = new StringBuilder(256); GetWindowText(h, s, 256);',
+  '   if (s.ToString() == title) { exact = h; return false; }',
+  '   if (any == IntPtr.Zero && s.Length > 0) any = h;',
+  '   return true;',
+  '  }, IntPtr.Zero);',
+  '  return exact != IntPtr.Zero ? exact : any;',
+  ' }',
+  ' public static void Front(IntPtr h) {',
+  '  keybd_event(0x12, 0, 0, UIntPtr.Zero); keybd_event(0x12, 0, 2, UIntPtr.Zero);',
+  '  BringWindowToTop(h); SetForegroundWindow(h);',
+  ' }',
+  '}',
+].join(' ')
+
+/**
+ * Toggles Agent Burn Windows. Not running: starts it. Hidden in the
+ * notification area, or minimized: shows and restores it, in front. Shown:
+ * minimizes it. The path travels in an environment variable, so no quoting
+ * reaches the script; exit 2 means the app is neither running nor installed there.
  */
 const TOGGLE = [
   "$ErrorActionPreference = 'Stop'",
   '$exe = [Environment]::ExpandEnvironmentVariables($env:CADENCE_AGENT_BURN)',
-  "Add-Type -Namespace Cadence -Name W -MemberDefinition '" +
-    '[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr h, int n);' +
-    '[DllImport("user32.dll")] public static extern bool IsIconic(System.IntPtr h);' +
-    '[DllImport("user32.dll")] public static extern bool SetForegroundWindow(System.IntPtr h);' +
-    "'",
+  `Add-Type -TypeDefinition '${WIN32}'`,
   '$name = [IO.Path]::GetFileNameWithoutExtension($exe)',
-  '$p = Get-Process -Name $name -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1',
+  '$p = Get-Process -Name $name -ErrorAction SilentlyContinue | Select-Object -First 1',
   'if (-not $p) { if (-not (Test-Path -LiteralPath $exe)) { exit 2 }; Start-Process -FilePath $exe; "opened"; exit 0 }',
-  '$h = $p.MainWindowHandle',
-  'if ([Cadence.W]::IsIconic($h)) { [void][Cadence.W]::ShowWindow($h, 9); [void][Cadence.W]::SetForegroundWindow($h); "restored" } ' +
-    'else { [void][Cadence.W]::ShowWindow($h, 6); "minimized" }',
+  "$h = [CadenceWin]::Find([uint32]$p.Id, 'Agent Burn Windows')",
+  'if ($h -eq [IntPtr]::Zero) { Start-Process -FilePath $exe; "opened"; exit 0 }',
+  'if (-not [CadenceWin]::IsWindowVisible($h) -or [CadenceWin]::IsIconic($h)) { [void][CadenceWin]::ShowWindow($h, 5); [void][CadenceWin]::ShowWindow($h, 9); [CadenceWin]::Front($h); "restored" } ' +
+    'else { [void][CadenceWin]::ShowWindow($h, 6); "minimized" }',
 ].join('; ')
 
 export const toggleArgv = (): string[] => [
