@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.5 — 2026-11-29
+
+- Looks renamed `ribbon-original` and `theme-look`.
+- USAGE back to plain letters (the Unicode bold did not show as bold).
+- Burn is a plain button whose label uses the band's own colour, so it stays readable on Ribbon's dark band
+  when the Claude app uses a light theme.
+
 ## 0.5.4 — 2026-11-29
 
 - Burn now finds Agent Burn Windows' window even when it is hidden in the notification area, shows it and

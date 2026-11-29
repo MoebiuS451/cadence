@@ -32,7 +32,7 @@ test('the ribbon look keeps the brown band', async ($, on) => {
   await band.unmount()
 })
 
-test('the theme look drops the brown band for a light veil and theme colours', { options: { look: 'theme' } }, async ($, on) => {
+test('the theme look drops the brown band for a light veil and theme colours', { options: { look: 'theme-look' } }, async ($, on) => {
   await start($, on)
   const band = await $.ui.mount({ plugin: 'cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
   const all = JSON.stringify(await band.find({ type: 'Box' }))

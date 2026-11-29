@@ -13,8 +13,8 @@ and Git history (remote `upstream`) and stays as close to it as possible:
 
 | Look | What you get |
 |---|---|
-| `ribbon` (default) | Ribbon as it shipped (band, cache card, colours), with two changes: pressing **USAGE** folds and unfolds the card in place of Ribbon's Show / Hide button, and a **Burn** button sits where Show / Hide was |
-| `theme` | the same band following your Claude theme: theme colours, a translucent veil (`none`, `light`, `medium`) instead of the brown band, cache drawings recoloured for light and dark and set in Agent Burn Windows' typeface (Segoe UI Variable) |
+| `ribbon-original` (default) | Ribbon as it shipped (band, cache card, colours), with two changes: pressing **USAGE** folds and unfolds the card in place of Ribbon's Show / Hide button, and a **Burn** button sits where Show / Hide was |
+| `theme-look` | the same band following your Claude theme: theme colours, a translucent veil (`none`, `light`, `medium`) instead of the brown band, cache drawings recoloured for light and dark and set in Agent Burn Windows' typeface (Segoe UI Variable) |
 
 Settings: `look`, `veil`, `burnButton`, `agentBurnPath` (the plugin's config menu, or
 `/plugin configure cadence@cadence` in a terminal session).

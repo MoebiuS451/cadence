@@ -27,8 +27,6 @@ import type { LookName, VeilName } from './look'
 // it reads the engine's own figures and draws.
 
 const CELLS = 10
-/** USAGE in Unicode mathematical sans-serif bold capitals. */
-const BOLD_USAGE = '\u{1D5E8}\u{1D5E6}\u{1D5D4}\u{1D5DA}\u{1D5D8}'
 const LOW_AT = 15
 const TIGHT_CELLS = 6
 /** How often the band redraws, so the countdown and the warm-to-cold flip stay current. */
@@ -96,7 +94,7 @@ const measure = async ($: EngineInterface, lastAt: number | null, model: string 
 
 export const register: Register = (on, options) => {
   const opts = (options ?? {}) as Record<string, unknown>
-  const look: LookName = opts.look === 'theme' ? 'theme' : 'ribbon'
+  const look: LookName = opts.look === 'theme-look' ? 'theme' : 'ribbon'
   const veil: VeilName = opts.veil === 'none' || opts.veil === 'medium' ? opts.veil : 'light'
   const showBurn = opts.burnButton !== false
   const appPath = typeof opts.agentBurnPath === 'string' ? opts.agentBurnPath : ''
@@ -176,6 +174,7 @@ export const register: Register = (on, options) => {
         <Button
           key="burn-open"
           label="Burn"
+          plain
           onPress={async () => {
             try {
               const r = await $.process.run(toggleArgv(), { env: toggleEnv(appPath), timeoutMs: 15_000 })
@@ -184,7 +183,11 @@ export const register: Register = (on, options) => {
               $.ui.toast('Agent Burn Windows could not be started on this machine')
             }
           }}
-        />
+        >
+          {/* The band's own colour, not the app theme's: Ribbon's band is dark
+              whatever the theme, so a theme-coloured label can vanish on it. */}
+          <Text color={TEXT} bold>Burn</Text>
+        </Button>
       </Box>
     ) : null
     const list = await read($, windows)
@@ -306,9 +309,7 @@ export const register: Register = (on, options) => {
     const foldLabel = Svg ? (
       <Box key="label" flexShrink={0} marginRight={isWide ? 2 : 3}>
         <Button key="cache-fold" label="USAGE" plain onPress={toggle}>
-          {/* A desktop button draws its text at its own weight; Unicode bold
-              sans-serif letters keep USAGE as heavy as Ribbon's label. */}
-          <Text color={TEXT} bold>{BOLD_USAGE}</Text>
+          <Text color={TEXT} bold>USAGE</Text>
         </Button>
       </Box>
     ) : label
