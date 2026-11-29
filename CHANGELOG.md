@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.11 — 2026-11-29
+
+- Plugin icon: the cat in orange on a light ground (`.claude-plugin/icon.png`, 512 px).
+- Settings list `theme-look` first, the default; `ribbon-original` second, kept as a tribute to Ribbon.
+
 ## 0.5.10 — 2026-11-29
 
 - `theme-look`: when the cache is cold the cat sleeps, in ice blue, breathing slowly with three Zs rising

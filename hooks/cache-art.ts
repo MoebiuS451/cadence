@@ -415,7 +415,7 @@ export const cardSvg = (v: CacheView, kind: Kind, W: number, mascot: Mascot = 'r
   }
   // Theme look: a big cat at the right end of the card, as tall as the graphs,
   // where the cost columns leave room for it.
-  if (mascot === 'cat' && kind !== 'narrow') {
+  if (mascot === 'cat' && kind !== 'tight') {
     const size = kind === 'wide' ? H - 24 : 112
     const top = kind === 'wide' ? 8 : 134 + 14
     const used = kind === 'wide'

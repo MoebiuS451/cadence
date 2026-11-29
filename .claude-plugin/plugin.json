@@ -1,6 +1,6 @@
 {
   "name": "cadence",
-  "version": "0.5.10",
+  "version": "0.5.11",
   "description": "A band above the prompt: how much of your 5-hour and 7-day usage is left, when each resets, and whether the prompt cache is warm or cold, plus a Burn button that opens Agent Burn Windows for history and projection graphs. A fork of Ribbon by Jay E / RoboNuggets.",
   "author": { "name": "Olivier BERTHIER Msc" },
   "license": "MIT",
@@ -10,8 +10,8 @@
     "look": {
       "type": "string",
       "title": "Band look",
-      "description": "ribbon-original: Ribbon's original look (dark brown band, orange and yellow). theme-look: follows your Claude theme (theme colours, a light veil instead of the brown band, Agent Burn Windows' typeface in the drawings).",
-      "options": ["ribbon-original", "theme-look"],
+      "description": "theme-look (default): follows your Claude theme (theme colours, a light veil instead of a solid band, Agent Burn Windows' typeface, an animated cat). ribbon-original: Ribbon's original look (dark brown band, orange and yellow, its robot), kept as a tribute.",
+      "options": ["theme-look", "ribbon-original"],
       "default": "theme-look"
     },
     "veil": {
