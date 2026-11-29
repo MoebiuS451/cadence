@@ -173,20 +173,19 @@ export const register: Register = (on, options) => {
     const MUTED = pal.muted
     const EMPTY = pal.empty
     const COLORS: Record<string, string> = { seven_day: pal.sevenDay, five_hour: pal.fiveHour }
-    // The desktop draws a Button's label in its own theme colour, whatever colour the
-    // Text asks for: on Ribbon's brown band a light theme's dark label vanished. So in
-    // Ribbon's look each button sits on an 'inverseText' patch, light under a light
-    // theme and dark under a dark one: the label always stands out from it.
-    const PRESS = look === 'ribbon' ? 'text' : TEXT
-    const PATCH = look === 'ribbon' ? { backgroundColor: 'inverseText', paddingX: 1 } : {}
+    // The desktop draws a plain Button's label in its own theme colour, whatever
+    // the Text asks for: on Ribbon's brown band a light theme's dark label
+    // vanished. Ribbon's look draws its buttons as Ribbon drew Show / Hide: a
+    // native button with its own frame, readable in either theme.
+    const native = look === 'ribbon'
     // Burn: opens or restores Agent Burn Windows, the next press minimizes it.
     const burn = showBurn ? (
       <Box key="burn" flexShrink={0} alignItems="flex-start" marginRight={1}>
-        <Box {...PATCH}>
+        <Box>
           <Button
             key="burn-open"
             label="Burn"
-            plain
+            plain={native ? undefined : true}
             onPress={async () => {
               try {
                 const r = await $.process.run(toggleArgv(), { env: toggleEnv(appPath), timeoutMs: 15_000 })
@@ -196,7 +195,7 @@ export const register: Register = (on, options) => {
               }
             }}
           >
-            <Text color={PRESS} bold>Burn</Text>
+            {native ? null : <Text color={TEXT} bold>Burn</Text>}
           </Button>
         </Box>
       </Box>
@@ -319,11 +318,13 @@ export const register: Register = (on, options) => {
     // Ribbon's Show / Hide button (whose spot the Burn button takes).
     const foldLabel = Svg ? (
       <Box key="label" flexShrink={0} marginRight={isWide ? 2 : 3}>
-        <Box {...PATCH}>
+        {native ? (
+          <Button key="cache-fold" label="USAGE" onPress={toggle} />
+        ) : (
           <Button key="cache-fold" label="USAGE" plain onPress={toggle}>
-            <Text color={PRESS} bold>USAGE</Text>
+            <Text color={TEXT} bold>USAGE</Text>
           </Button>
-        </Box>
+        )}
       </Box>
     ) : label
     const grow = <Box key="grow" flexGrow={1} />

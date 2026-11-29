@@ -6,7 +6,7 @@
 // none) instead of the brown band, and the cache drawings recoloured and set in
 // Agent Burn Windows' typeface (Segoe UI Variable) so the two read as one.
 
-import { BG, EMPTY, LINE, MUTED, ORANGE, TEXT, YELLOW } from './cache-art'
+import { BG, EMPTY, HUE, LINE, MUTED, ORANGE, TEXT, YELLOW } from './cache-art'
 
 export type LookName = 'ribbon' | 'theme'
 export type VeilName = 'none' | 'light' | 'medium'
@@ -63,6 +63,8 @@ export const themeSvg = (svg: string): string => {
     rule(MUTED, '#a39d8f', '#6b6658') +
     rule(EMPTY, 'rgba(255,255,255,.16)', 'rgba(0,0,0,.14)') +
     rule(LINE, 'rgba(255,255,255,.10)', 'rgba(0,0,0,.10)') +
+    // The frozen cat's ice-blue line: a deeper blue on a light panel, where the pale one fades into the ice.
+    `@media (prefers-color-scheme: light){[stroke="${HUE.cold}"]{stroke:#3d7d91}}` +
     '</style>'
   const open = svg.indexOf('>', svg.indexOf('<svg'))
   return open < 0 ? svg : svg.slice(0, open + 1) + style + svg.slice(open + 1)

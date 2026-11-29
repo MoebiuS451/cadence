@@ -215,7 +215,7 @@ const mix = (a: string, b: string, t: number): string =>
     .join('')
 
 /** The cat, `w` pixels wide, top-left at x, y; `live` adds the ear flick and the whisker twitch. */
-const cat = (x: number, y: number, w: number, color: string, live: boolean): string => {
+const cat = (x: number, y: number, w: number, color: string, live: boolean, sw = CAT_STROKE): string => {
   const k = w / CAT_BOX.w
   const turn = (cx: number, cy: number, deg: number, dur: string, times: string, vals: number[]) =>
     live
@@ -228,7 +228,7 @@ const cat = (x: number, y: number, w: number, color: string, live: boolean): str
   const twitchR = turn(600, 596, -4, '2.6s', '0;0.45;0.5;0.55;1', [0, 0, 1, 0, 0])
   return (
     `<g transform="translate(${x} ${y}) scale(${k}) translate(${-CAT_BOX.x} ${-CAT_BOX.y})"` +
-    ` fill="none" stroke="${color}" stroke-width="${CAT_STROKE}" stroke-linejoin="miter">` +
+    ` fill="none" stroke="${color}" stroke-width="${sw}" stroke-linejoin="miter">` +
     `<path d="${CAT.earL}">${flick}</path>` +
     `<path d="${CAT.earR}"/>` +
     `<path d="${CAT.eyes}"/>` +
@@ -266,12 +266,14 @@ export const catShapes = (x: number, y: number, size: number, mode: Mode): strin
   const by = -1.2 * u
   const bw = 10.4 * u
   const bh = 9.4 * u
-  const cw = 8 * u
+  // The cat fills most of the block, in the full ice hue and a heavier line than
+  // the warm one, so it still reads as a cat behind the ice at 26 px. No glints
+  // across it: they crossed its ears.
+  const cw = 9 * u
   const ch = (cw * CAT_BOX.h) / CAT_BOX.w
   let s = `<g transform="translate(${ox} ${oy})">`
-  s += cat(0, (7 * u - ch) / 2, cw, ice, false)
-  s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="${1.5 * u}" fill="${HUE.cold}" fill-opacity=".28" stroke="${ice}" stroke-width="${0.38 * u}"/>`
-  s += `<path d="M${bx + 0.9 * u} ${by + 2.6 * u}l${1.6 * u} ${-1.6 * u}M${bx + 0.9 * u} ${by + 4.2 * u}l${0.8 * u} ${-0.8 * u}" stroke="#fff" stroke-opacity=".75" stroke-width="${0.32 * u}" stroke-linecap="round"/>`
+  s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="${1.5 * u}" fill="${HUE.cold}" fill-opacity=".22" stroke="${ice}" stroke-width="${0.38 * u}"/>`
+  s += cat(bx + (bw - cw) / 2, by + (bh - ch) / 2, cw, HUE.cold, false, 62)
   for (const ix of [1.4, 4.4, 7.2]) {
     const tx = bx + ix * u
     const ty = by + bh
@@ -415,6 +417,17 @@ export const cardSvg = (v: CacheView, kind: Kind, W: number, mascot: Mascot = 'r
       zoneSize(13, 110, W - 26, { compact: true }) +
       hline(180) +
       zoneCost(13, 182, (W - 26) / 4, { compact: true })
+  }
+  // Theme look: a big cat at the right end of the card, as tall as the graphs,
+  // where the cost columns leave room for it.
+  if (mascot === 'cat' && kind !== 'narrow') {
+    const size = kind === 'wide' ? H - 24 : 112
+    const top = kind === 'wide' ? 8 : 134 + 14
+    const used = kind === 'wide'
+      ? 640 + 3 * Math.min(92, Math.floor((W - 640 - 103) / 3)) + 103
+      : 13 + 4 * Math.min(160, (W - 26) / 4)
+    const x = W - 13 - size - 8
+    if (x - used >= 24) g += vline(x - 16, 18 + (kind === 'wide' ? 0 : 134), (kind === 'wide' ? H : 120) - 36) + catShapes(x, top, size, mode)
   }
   const h = H + CARD_TOP
   const body = `<rect width="${W}" height="${h}" fill="${BG}"/><g transform="translate(0 ${CARD_TOP})">` + hline(0) + g + '</g>'

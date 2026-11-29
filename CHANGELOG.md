@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.9 — 2026-11-29
+
+- `ribbon-original`: USAGE and Burn are native buttons, drawn as Ribbon drew its Show / Hide button (no
+  `plain`, no coloured label); the 0.5.8 patch looked like a white box.
+- The frozen cat fills more of its ice block, in the full ice hue and a heavier line, without the glints
+  that crossed its ears; in theme-look its blue deepens on a light panel.
+- `theme-look`: the unfolded card shows a big cat at its right end, as tall as the graphs, where the cost
+  columns leave room for it (wide and stacked layouts).
+
 ## 0.5.8 — 2026-11-29
 
 - The cat is the mascot of `theme-look` only; `ribbon-original` keeps Ribbon's robot, true to Ribbon's look.
