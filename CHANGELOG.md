@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.6 — 2026-11-29
+
+- `ribbon-original`: the USAGE and Burn labels use Ribbon's mid grey. The desktop draws a native button
+  behind them, light under a light theme, on which the cream text vanished.
+- `theme-look` is now the default look.
+- README: Agent Burn Windows is an optional prerequisite, to install first; French README added.
+
 ## 0.5.5 — 2026-11-29
 
 - Looks renamed `ribbon-original` and `theme-look`.

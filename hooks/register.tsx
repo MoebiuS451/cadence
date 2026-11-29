@@ -94,7 +94,7 @@ const measure = async ($: EngineInterface, lastAt: number | null, model: string 
 
 export const register: Register = (on, options) => {
   const opts = (options ?? {}) as Record<string, unknown>
-  const look: LookName = opts.look === 'theme-look' ? 'theme' : 'ribbon'
+  const look: LookName = opts.look === 'ribbon-original' ? 'ribbon' : 'theme'
   const veil: VeilName = opts.veil === 'none' || opts.veil === 'medium' ? opts.veil : 'light'
   const showBurn = opts.burnButton !== false
   const appPath = typeof opts.agentBurnPath === 'string' ? opts.agentBurnPath : ''
@@ -168,6 +168,10 @@ export const register: Register = (on, options) => {
     const MUTED = pal.muted
     const EMPTY = pal.empty
     const COLORS: Record<string, string> = { seven_day: pal.sevenDay, five_hour: pal.fiveHour }
+    // Button labels. The desktop draws a native button behind them whatever the
+    // band's colour, light under a light theme: Ribbon's cream text vanishes on
+    // it. Ribbon's mid grey (the resets line) reads on the brown band and on it.
+    const PRESS = look === 'ribbon' ? MUTED : TEXT
     // Burn: opens or restores Agent Burn Windows, the next press minimizes it.
     const burn = showBurn ? (
       <Box key="burn" flexShrink={0} alignItems="flex-start" marginRight={1}>
@@ -184,9 +188,7 @@ export const register: Register = (on, options) => {
             }
           }}
         >
-          {/* The band's own colour, not the app theme's: Ribbon's band is dark
-              whatever the theme, so a theme-coloured label can vanish on it. */}
-          <Text color={TEXT} bold>Burn</Text>
+          <Text color={PRESS} bold>Burn</Text>
         </Button>
       </Box>
     ) : null
@@ -309,7 +311,7 @@ export const register: Register = (on, options) => {
     const foldLabel = Svg ? (
       <Box key="label" flexShrink={0} marginRight={isWide ? 2 : 3}>
         <Button key="cache-fold" label="USAGE" plain onPress={toggle}>
-          <Text color={TEXT} bold>USAGE</Text>
+          <Text color={PRESS} bold>USAGE</Text>
         </Button>
       </Box>
     ) : label
