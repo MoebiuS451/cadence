@@ -3,11 +3,19 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { CacheFacts, Fold, Window } from '../types'
 import {
-  BG, EMPTY, HUE, INK, MUTED, ORANGE, ROBO_SIZE, TEXT, TTL_MIN, TTL_MS, WORD, YELLOW,
+  HUE, INK, ROBO_SIZE, TTL_MIN, TTL_MS, WORD,
   bandPx, cardSvg, chipSvg, costOf, familyOf, fmtIdle, kindOf, mineModel, roboSvg, usd,
 } from './cache-art'
 import type { CacheView } from './cache-art'
+import { paletteOf, themeSvg, toggleArgv, toggleEnv } from './look'
+import type { LookName, VeilName } from './look'
 
+// Cadence, a fork of Ribbon by Jay E / RoboNuggets (MIT). The 'ribbon' look is
+// Ribbon as it shipped; Cadence only adds a Burn button that opens Agent Burn
+// Windows, and a 'theme' look that follows the person's theme.
+//
+// Ribbon's own description follows.
+//
 // A band above the prompt in a warm dark look: card surface, cream text,
 // dot-matrix bars. Shows how much of each usage window is LEFT, 7-day first, then
 // 5-hour; 7D is orange, 5H is yellow; a window under 15% adds a bold LOW.
@@ -24,13 +32,12 @@ const TIGHT_CELLS = 6
 /** How often the band redraws, so the countdown and the warm-to-cold flip stay current. */
 const TICK_MS = 30_000
 
-const windows = atom({ plugin: 'ribbon', key: 'windows' } as const, [] as Window[])
-const cache = atom({ plugin: 'ribbon', key: 'cache' } as const, null as CacheFacts | null)
-const fold = atom({ plugin: 'ribbon', key: 'fold' } as const, null as Fold | null)
+const windows = atom({ plugin: 'cadence', key: 'windows' } as const, [] as Window[])
+const cache = atom({ plugin: 'cadence', key: 'cache' } as const, null as CacheFacts | null)
+const fold = atom({ plugin: 'cadence', key: 'fold' } as const, null as Fold | null)
 
 const NAMES: Record<string, string> = { seven_day: '7D', five_hour: '5H', spend_limit: 'SPEND' }
 const ORDER: Record<string, number> = { seven_day: 0, five_hour: 1 }
-const COLORS: Record<string, string> = { seven_day: ORANGE, five_hour: YELLOW }
 
 const clean = (list: readonly Window[]): Window[] =>
   list
@@ -85,7 +92,14 @@ const measure = async ($: EngineInterface, lastAt: number | null, model: string 
   }))
 }
 
-export const register: Register = on => {
+export const register: Register = (on, options) => {
+  const opts = (options ?? {}) as Record<string, unknown>
+  const look: LookName = opts.look === 'theme' ? 'theme' : 'ribbon'
+  const veil: VeilName = opts.veil === 'none' || opts.veil === 'medium' ? opts.veil : 'light'
+  const showBurn = opts.burnButton !== false
+  const appPath = typeof opts.agentBurnPath === 'string' ? opts.agentBurnPath : ''
+  const skin = (svg: string): string => (look === 'theme' ? themeSvg(svg) : svg)
+
   on('session.start', async ($, e, next) => {
     await pull($)
     $.clock.every(TICK_MS, () => $.ui.invalidate('ui.render'))
@@ -148,6 +162,29 @@ export const register: Register = on => {
     // Svg draws on desktop, mobile and VS Code; the terminal gets the text form.
     // Ask the surface, not the table: the terminal's table still lists Svg.
     const Svg = e.surface !== 'terminal' && 'Svg' in ui ? ui.Svg : null
+    const pal = paletteOf(look, veil, e.surface)
+    const BG = pal.bg
+    const TEXT = pal.text
+    const MUTED = pal.muted
+    const EMPTY = pal.empty
+    const COLORS: Record<string, string> = { seven_day: pal.sevenDay, five_hour: pal.fiveHour }
+    // Burn: opens or restores Agent Burn Windows, the next press minimizes it.
+    const burn = showBurn ? (
+      <Box key="burn" flexShrink={0} alignItems="flex-start" marginRight={1}>
+        <Button
+          key="burn-open"
+          label="Burn"
+          onPress={async () => {
+            try {
+              const r = await $.process.run(toggleArgv(), { env: toggleEnv(appPath), timeoutMs: 15_000 })
+              if (r.exitCode !== 0) $.ui.toast('Agent Burn Windows not found: check the agentBurnPath setting')
+            } catch {
+              $.ui.toast('Agent Burn Windows could not be started on this machine')
+            }
+          }}
+        />
+      </Box>
+    ) : null
     const list = await read($, windows)
     const now = await $.clock.now()
     const view = viewOf(await read($, cache), now)
@@ -156,6 +193,8 @@ export const register: Register = on => {
       return (
         <Box backgroundColor={BG} paddingX={1}>
           <Text color={MUTED}>USAGE · waiting for the first reply</Text>
+          {burn ? <Box flexGrow={1} /> : null}
+          {burn}
         </Box>
       )
     }
@@ -225,6 +264,8 @@ export const register: Register = on => {
         <Box flexDirection="row" backgroundColor={BG} paddingX={1}>
           {label}
           {usage}
+          {burn ? <Box key="grow" flexGrow={1} /> : null}
+          {burn}
         </Box>
       )
     }
@@ -241,11 +282,11 @@ export const register: Register = on => {
 
     const badge = Svg
       ? [
-          <Svg key="robo" source={roboSvg(mode)} alt={cold ? 'Robo, frozen' : 'Robo, bobbing'} width={ROBO_SIZE} height={ROBO_SIZE} isInteractive />,
+          <Svg key="robo" source={skin(roboSvg(mode))} alt={cold ? 'Robo, frozen' : 'Robo, bobbing'} width={ROBO_SIZE} height={ROBO_SIZE} isInteractive />,
           <Text key="gap"> </Text>,
           (() => {
             const c = chipSvg(mode)
-            return <Svg key="chip" source={c.source} alt={WORD[mode]} width={c.w} height={c.h} />
+            return <Svg key="chip" source={skin(c.source)} alt={WORD[mode]} width={c.w} height={c.h} />
           })(),
         ]
       : [<Text key="chip" backgroundColor={hue} color={INK} bold>{` ${WORD[mode]} `}</Text>]
@@ -278,6 +319,7 @@ export const register: Register = on => {
             </Box>
           )}
           {grow}
+          {burn}
           {button}
         </Box>
       )
@@ -300,6 +342,7 @@ export const register: Register = on => {
             </Box>
           )}
           {grow}
+          {burn}
           {button}
         </Box>
       )
@@ -314,6 +357,7 @@ export const register: Register = on => {
           {badge}
           {summary}
           {grow}
+          {burn}
           {button}
         </Box>,
       ]
@@ -324,7 +368,7 @@ export const register: Register = on => {
       const c = cardSvg(view, kind, bandPx(columns))
       card = (
         <Box key="card" flexDirection="row">
-          <Svg source={c.source} alt={c.alt} width={c.w} height={c.h} isInteractive={kind !== 'tight'} />
+          <Svg source={skin(c.source)} alt={c.alt} width={c.w} height={c.h} isInteractive={kind !== 'tight'} />
         </Box>
       )
     }

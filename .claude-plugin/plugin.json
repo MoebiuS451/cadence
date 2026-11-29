@@ -1,11 +1,37 @@
 {
-  "name": "ribbon",
-  "version": "1.0.0",
-  "description": "A slim band above the prompt: how much of your 5-hour and 7-day usage is left, when each resets, and whether the prompt cache is warm or cold with what the next message costs.",
-  "author": { "name": "Jay E", "url": "https://robonuggets.com" },
-  "homepage": "https://github.com/robonuggets/ribbon",
-  "repository": "https://github.com/robonuggets/ribbon",
+  "name": "cadence",
+  "version": "0.5.2",
+  "description": "A band above the prompt: how much of your 5-hour and 7-day usage is left, when each resets, and whether the prompt cache is warm or cold, plus a Burn button that opens Agent Burn Windows for history and projection graphs. A fork of Ribbon by Jay E / RoboNuggets.",
+  "author": { "name": "Olivier BERTHIER Msc" },
   "license": "MIT",
-  "keywords": ["usage", "rate-limit", "prompt-cache", "cost", "status", "mod", "claude-code"],
-  "types": "./types/index.d.ts"
+  "keywords": ["usage", "rate-limit", "prompt-cache", "quota", "agent-burn", "mod", "claude-code"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "look": {
+      "type": "string",
+      "title": "Band look",
+      "description": "ribbon: Ribbon's original look (dark brown band, orange and yellow). theme: follows your Claude theme (theme colours, a light veil instead of the brown band, Agent Burn Windows' typeface in the drawings).",
+      "options": ["ribbon", "theme"],
+      "default": "ribbon"
+    },
+    "veil": {
+      "type": "string",
+      "title": "Band veil (theme look)",
+      "description": "How opaque the band's background is in the theme look: none (the app's panel shows through), light, medium. No effect in the terminal.",
+      "options": ["none", "light", "medium"],
+      "default": "light"
+    },
+    "burnButton": {
+      "type": "boolean",
+      "title": "Burn button",
+      "description": "Shows a Burn button that opens Agent Burn Windows (history, projection graphs); a second press minimizes it. Windows only.",
+      "default": true
+    },
+    "agentBurnPath": {
+      "type": "string",
+      "title": "Agent Burn Windows path",
+      "description": "Leave empty for the installer's default location (%LOCALAPPDATA%\\Agent Burn Windows\\agent-burn-windows.exe).",
+      "default": ""
+    }
+  }
 }

@@ -1,152 +1,64 @@
-<p align="center">
-  <img src="assets/banner.png" alt="ribbon" width="100%">
-</p>
+# cadence
 
-# ribbon
+A Claude Code mod: a band above the prompt that shows how much of your 7-day and 5-hour usage is left
+and when each window resets, whether the prompt cache is warm or cold, and what the next message would
+cost to re-cache. A **Burn** button opens [Agent Burn Windows](#agent-burn-windows-installed-alongside)
+for history and projection graphs.
 
-A free mod for Claude Code. It adds a slim band above your prompt that shows:
+## A fork of Ribbon
 
-- **How much usage you have left** in your 7-day and 5-hour windows, and when each one resets.
-- **Whether your prompt cache is warm or cold**, and what your next message will cost.
+Cadence is a **fork of [Ribbon](https://github.com/robonuggets/ribbon)** by Jay E / RoboNuggets (MIT,
+version 1.0.0, commit `eecb8f9`). Ribbon has not been maintained since 2026-10-20. Cadence keeps its code
+and Git history (remote `upstream`) and stays as close to it as possible:
 
-It installs once and is there in every session after that. No commands to learn.
+| Look | What you get |
+|---|---|
+| `ribbon` (default) | Ribbon exactly as it shipped (band, Show/Hide fold, cache card, colours), plus the **Burn** button |
+| `theme` | the same band following your Claude theme: theme colours, a translucent veil (`none`, `light`, `medium`) instead of the brown band, cache drawings recoloured for light and dark and set in Agent Burn Windows' typeface (Segoe UI Variable) |
 
-<p align="center">
-  <img src="assets/slim-warm.png" alt="ribbon, one slim row: 7D 41% left, 5H 96% left, cache warm with 53 minutes left" width="100%">
-</p>
+Settings: `look`, `veil`, `burnButton`, `agentBurnPath` (the plugin's config menu, or
+`/plugin configure cadence@cadence` in a terminal session).
 
-<p align="center">
-  <img src="assets/slim-cold.png" alt="ribbon, one slim row: 7D 45% left, 5H 89% left, cache cold for 12h 45m, next message $4.78" width="100%">
-</p>
+Ribbon's original README is kept in [docs/README-ribbon.md](docs/README-ribbon.md). Ribbon's MIT licence
+applies; Cadence's changes are released under the same licence.
 
-One row. That's the whole footprint.
+## How it works
 
-## Install
+The mod computes and downloads nothing: usage comes from Claude Code itself (`session.usage()`,
+`session.measure`), as in Ribbon. It reads no token and makes no network call. The only program it runs is
+PowerShell, when you press **Burn**, to open, restore or minimize the Agent Burn Windows window.
 
-The easy way: send this link to your agent and say "install this".
+Limits inherited from Ribbon: warm or cold is inferred from an assumed 60-minute cache lifetime, and costs
+come from a fixed price table (`hooks/cache-art.ts`). Both are estimates.
 
-```
-https://github.com/robonuggets/ribbon
-```
+## Agent Burn Windows (installed alongside)
 
-Your agent runs one command. The band shows up in your next session.
+Cadence does not draw projection graphs: they come from
+[scarlabeboy/agent-burn-windows-wsl](https://github.com/scarlabeboy/agent-burn-windows-wsl) (MIT), a
+standalone Windows app derived from [agent-burn](https://github.com/Melvynx/agent-burn) (Melvynx), itself
+derived from [ccusage](https://github.com/ccusage/ccusage). It is installed separately and maintained by its
+author; Cadence only opens it.
 
-### For agents
+Before installing it: the app reads Claude Code's OAuth sign-in to query quotas. Keep its "Renew the Claude
+Code sign-in" setting off (the default) so it never rewrites `~\.claude\.credentials.json`. Claude quota
+history is only recorded while the app runs.
 
-If you are an agent and your user asked you to install this, run this in a shell:
+## Install (per machine)
 
-```
-claude plugin install ribbon --marketplace robonuggets/ribbon
-```
-
-It installs for the user (all their projects) and adds the marketplace on its own. Then tell your user: "Ribbon is installed. Start a new session to see the band above your prompt." Do not edit their settings file by hand.
-
-### By hand
-
-In a Claude Code terminal session, type:
-
-```
-/plugin install ribbon --marketplace robonuggets/ribbon
-```
-
-1. Type `y` when it asks `Add marketplace?`.
-2. Pick the **user** scope with Enter.
-3. Start a new session.
-
-## What you see
-
-### Usage left
-
-- **7D** (orange) is your 7-day window. **5H** (yellow) is your 5-hour window.
-- Each dot bar shows what is **left**, not what is used.
-- Under each one is when it resets, for example `resets 3d 9h`.
-- If a window drops under 15%, a bold **LOW** shows next to it.
-
-### The prompt cache
-
-After your first reply, the band also tracks the prompt cache. The cache keeps your chat cheap to continue for one hour after your last message.
-
-- **WARM** (red, the robot bobs): the cache is live. It shows the minutes left and what your next message costs.
-- **COLD** (blue, the robot is frozen): the hour has passed. Your next message re-sends the whole chat, so it costs more. It shows the price first.
-
-Click **Show** to open the cache card, and **Hide** to fold it. Warm starts folded. Cold starts open, so you see the price before you send.
-
-The card shows how long you've been idle, how many tokens are in the cache, and what the next message costs on each model. Your model is marked **YOU**. See [Up close](#up-close) below.
-
-### Fits any width
-
-- **Wide:** everything on one row.
-- **Half width:** each window stacks into a small block.
-- **Narrow:** the cache moves to its own row.
-- **Terminal:** the same facts as plain text.
-
-## Good to know
-
-- **It costs nothing to run.** It reads the app's own numbers and draws them. It never calls a model.
-- **Prices are estimates.** They come from a price table in `hooks/cache-art.ts` (`MODELS`), not from your bill. If prices change, edit that table.
-- **Subagents don't count.** Only your main chat resets the cache clock.
-
-## What is inside
-
-```
-ribbon/
-├── .claude-plugin/
-│   ├── plugin.json         the mod's name and version
-│   └── marketplace.json    makes this repo installable
-├── hooks/
-│   ├── hooks.json          points to the module
-│   ├── register.tsx        the band: usage, cache tracking, layout
-│   ├── cache-art.ts        the cache card and robot drawings, the price table
-│   └── font.ts             Outfit, embedded so the drawings render anywhere
-├── types/index.d.ts        the shape of what the band remembers
-├── tests/                  7 tests: layouts, warm and cold, terminal, cleared sessions
-└── assets/                 banner, screenshots, hex icon
+```powershell
+git clone <cadence repository> "$env:USERPROFILE\dev\cadence"
+claude plugin marketplace add "$env:USERPROFILE\dev\cadence"
+claude plugin install cadence@cadence
 ```
 
-## Remove it
+Ribbon and Cadence both draw a band: disable Ribbon first (`claude plugin disable ribbon@robonuggets`),
+then start a new session.
 
-```
-claude plugin uninstall ribbon
-```
+## Development
 
-## Develop it
-
-Load the folder without installing it:
-
-```
-claude --plugin-dir ./ribbon
+```powershell
+claude plugin validate .
+claude plugin test .
 ```
 
-Run the tests:
-
-```
-claude plugin test ./ribbon
-```
-
-## Up close
-
-Click **Show** and the band opens into the cache card.
-
-**Warm.** The cache is live. Your next message is cheap.
-
-<p align="center">
-  <img src="assets/detail-warm.png" alt="Warm cache card: 6m idle, 245k tokens in cache, next message $0.05 on Opus" width="100%">
-</p>
-
-**Cold.** The hour has passed. Your next message re-sends the whole chat, so it costs more.
-
-<p align="center">
-  <img src="assets/detail-cold.png" alt="Cold cache card: 16h 8m idle, 243k tokens to re-cache, next message $1.94 on Opus" width="100%">
-</p>
-
-## License
-
-[MIT](LICENSE).
-
-The embedded font is [Outfit](https://github.com/Outfitio/Outfit-Fonts), under the SIL Open Font License 1.1.
-
-Made by Jay E from RoboLabs. Learn more at [RoboNuggets](https://robonuggets.com).
-
-<p align="center">
-  <img src="assets/hex.svg" alt="RoboNuggets hex mark" width="48">
-</p>
+Versioning: only the build number moves until the project is finished (0.5.0, 0.5.1, 0.5.2…).

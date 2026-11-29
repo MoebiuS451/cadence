@@ -1,11 +1,12 @@
 {
-  "name": "robonuggets",
-  "owner": { "name": "Jay E", "url": "https://robonuggets.com" },
+  "name": "cadence",
+  "owner": { "name": "MoebiuS451" },
+  "description": "Cadence, a Claude Code mod: usage and prompt-cache band with a Burn button for Agent Burn Windows.",
   "plugins": [
     {
-      "name": "ribbon",
+      "name": "cadence",
       "source": "./",
-      "description": "A slim band above the prompt: usage left, reset times, and whether the prompt cache is warm or cold with what the next message costs."
+      "description": "Usage and prompt-cache band above the prompt, with a Burn button that opens Agent Burn Windows. A fork of Ribbon."
     }
   ]
 }

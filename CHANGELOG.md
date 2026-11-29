@@ -1,0 +1,20 @@
+# Changelog
+
+## 0.5.2 — 2026-11-29
+
+- The `ribbon` look is Ribbon as it shipped again: the band is rebuilt from Ribbon's own `register.tsx`
+  with only the Burn button added next to Show/Hide.
+- The Agent Burn button is now **Burn**: one press opens or restores Agent Burn Windows, the next one
+  minimizes it. Setting renamed `burnButton`.
+- `theme` look: the cache drawings use Agent Burn Windows' typeface (Segoe UI Variable).
+- Everything in English (code, settings, README, changelog). Veil options renamed `none`, `light`, `medium`.
+
+## 0.5.1 — 2026-11-29
+
+- Show/Hide available before the first reply; Agent Burn button moved into the unfolded panel, toggling the app.
+
+## 0.5.0 — 2026-11-29
+
+- Fork of Ribbon 1.0.0 (`eecb8f9`), renamed `cadence` (state key `cadence`).
+- `theme` look: theme colours, adjustable translucent veil, cache drawings recoloured.
+- Agent Burn button that opens Agent Burn Windows; adjustable path.
