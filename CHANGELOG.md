@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.8 — 2026-11-29
+
+- The cat is the mascot of `theme-look` only; `ribbon-original` keeps Ribbon's robot, true to Ribbon's look.
+- `ribbon-original`: the desktop draws a Button's label in its own theme colour and ignores the colour asked
+  for, so the grey of 0.5.6 never showed. USAGE and Burn now sit on an `inverseText` patch (light under a light
+  theme, dark under a dark one), on which the label always stands out.
+
 ## 0.5.7 — 2026-11-29
 
 - Ribbon's pixel robot is replaced by a cat head drawn from Olivier's vector cat (variant B): it bobs with

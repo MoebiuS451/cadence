@@ -3,8 +3,8 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { CacheFacts, Fold, Window } from '../types'
 import {
-  HUE, INK, CAT_SIZE, TTL_MIN, TTL_MS, WORD,
-  bandPx, cardSvg, chipSvg, costOf, familyOf, fmtIdle, kindOf, mineModel, catSvg, usd,
+  HUE, INK, MASCOT_SIZE, TTL_MIN, TTL_MS, WORD,
+  bandPx, cardSvg, chipSvg, type Mascot, costOf, familyOf, fmtIdle, kindOf, mineModel, mascotSvg, usd,
 } from './cache-art'
 import type { CacheView } from './cache-art'
 import { paletteOf, themeSvg, toggleArgv, toggleEnv } from './look'
@@ -20,8 +20,8 @@ import type { LookName, VeilName } from './look'
 // dot-matrix bars. Shows how much of each usage window is LEFT, 7-day first, then
 // 5-hour; 7D is orange, 5H is yellow; a window under 15% adds a bold LOW.
 //
-// After the first reply it also shows the prompt cache: WARM (red, the cat bobbing)
-// for an hour after the last request, then COLD (blue, the cat frozen) with what the
+// After the first reply it also shows the prompt cache: WARM (red, the mascot bobbing)
+// for an hour after the last request, then COLD (blue, the mascot frozen) with what the
 // next message costs to re-cache. Hide / Show folds the card; warm starts folded,
 // cold starts open, and a choice holds until the cache flips. Zero token cost:
 // it reads the engine's own figures and draws.
@@ -92,6 +92,8 @@ const measure = async ($: EngineInterface, lastAt: number | null, model: string 
   }))
 }
 
+const MASCOT_NAME: Record<Mascot, string> = { robot: 'Robo', cat: 'Cat' }
+
 export const register: Register = (on, options) => {
   const opts = (options ?? {}) as Record<string, unknown>
   const look: LookName = opts.look === 'ribbon-original' ? 'ribbon' : 'theme'
@@ -99,6 +101,9 @@ export const register: Register = (on, options) => {
   const showBurn = opts.burnButton !== false
   const appPath = typeof opts.agentBurnPath === 'string' ? opts.agentBurnPath : ''
   const skin = (svg: string): string => (look === 'theme' ? themeSvg(svg) : svg)
+  // Ribbon's robot in Ribbon's look; Olivier's cat in the theme look, where it reads best.
+  const mascot: Mascot = look === 'theme' ? 'cat' : 'robot'
+
 
   on('session.start', async ($, e, next) => {
     await pull($)
@@ -168,28 +173,32 @@ export const register: Register = (on, options) => {
     const MUTED = pal.muted
     const EMPTY = pal.empty
     const COLORS: Record<string, string> = { seven_day: pal.sevenDay, five_hour: pal.fiveHour }
-    // Button labels. The desktop draws a native button behind them whatever the
-    // band's colour, light under a light theme: Ribbon's cream text vanishes on
-    // it. Ribbon's mid grey (the resets line) reads on the brown band and on it.
-    const PRESS = look === 'ribbon' ? MUTED : TEXT
+    // The desktop draws a Button's label in its own theme colour, whatever colour the
+    // Text asks for: on Ribbon's brown band a light theme's dark label vanished. So in
+    // Ribbon's look each button sits on an 'inverseText' patch, light under a light
+    // theme and dark under a dark one: the label always stands out from it.
+    const PRESS = look === 'ribbon' ? 'text' : TEXT
+    const PATCH = look === 'ribbon' ? { backgroundColor: 'inverseText', paddingX: 1 } : {}
     // Burn: opens or restores Agent Burn Windows, the next press minimizes it.
     const burn = showBurn ? (
       <Box key="burn" flexShrink={0} alignItems="flex-start" marginRight={1}>
-        <Button
-          key="burn-open"
-          label="Burn"
-          plain
-          onPress={async () => {
-            try {
-              const r = await $.process.run(toggleArgv(), { env: toggleEnv(appPath), timeoutMs: 15_000 })
-              if (r.exitCode !== 0) $.ui.toast('Agent Burn Windows not found: check the agentBurnPath setting')
-            } catch {
-              $.ui.toast('Agent Burn Windows could not be started on this machine')
-            }
-          }}
-        >
-          <Text color={PRESS} bold>Burn</Text>
-        </Button>
+        <Box {...PATCH}>
+          <Button
+            key="burn-open"
+            label="Burn"
+            plain
+            onPress={async () => {
+              try {
+                const r = await $.process.run(toggleArgv(), { env: toggleEnv(appPath), timeoutMs: 15_000 })
+                if (r.exitCode !== 0) $.ui.toast('Agent Burn Windows not found: check the agentBurnPath setting')
+              } catch {
+                $.ui.toast('Agent Burn Windows could not be started on this machine')
+              }
+            }}
+          >
+            <Text color={PRESS} bold>Burn</Text>
+          </Button>
+        </Box>
       </Box>
     ) : null
     const list = await read($, windows)
@@ -289,7 +298,7 @@ export const register: Register = (on, options) => {
 
     const badge = Svg
       ? [
-          <Svg key="cat" source={skin(catSvg(mode))} alt={cold ? 'Cat, frozen' : 'Cat, bobbing'} width={CAT_SIZE} height={CAT_SIZE} isInteractive />,
+          <Svg key="mascot" source={skin(mascotSvg(mode, mascot))} alt={`${MASCOT_NAME[mascot]}, ${cold ? 'frozen' : 'bobbing'}`} width={MASCOT_SIZE} height={MASCOT_SIZE} isInteractive />,
           <Text key="gap"> </Text>,
           (() => {
             const c = chipSvg(mode)
@@ -310,9 +319,11 @@ export const register: Register = (on, options) => {
     // Ribbon's Show / Hide button (whose spot the Burn button takes).
     const foldLabel = Svg ? (
       <Box key="label" flexShrink={0} marginRight={isWide ? 2 : 3}>
-        <Button key="cache-fold" label="USAGE" plain onPress={toggle}>
-          <Text color={PRESS} bold>USAGE</Text>
-        </Button>
+        <Box {...PATCH}>
+          <Button key="cache-fold" label="USAGE" plain onPress={toggle}>
+            <Text color={PRESS} bold>USAGE</Text>
+          </Button>
+        </Box>
       </Box>
     ) : label
     const grow = <Box key="grow" flexGrow={1} />
@@ -373,7 +384,7 @@ export const register: Register = (on, options) => {
 
     let card = null
     if (open && Svg) {
-      const c = cardSvg(view, kind, bandPx(columns))
+      const c = cardSvg(view, kind, bandPx(columns), mascot)
       card = (
         <Box key="card" flexDirection="row">
           <Svg source={skin(c.source)} alt={c.alt} width={c.w} height={c.h} isInteractive={kind !== 'tight'} />

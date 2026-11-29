@@ -11,8 +11,8 @@ for history and projection graphs.
 
 | Look | What you get |
 |---|---|
-| `theme-look` (default) | follows your current Claude theme, light or dark: theme colours, a translucent veil (`none`, `light`, `medium`) instead of a solid band, cache drawings recoloured for light and dark and set in Agent Burn Windows' typeface (Segoe UI Variable) |
-| `ribbon-original` | Ribbon as it shipped (dark brown band, orange and yellow, cache card), whatever your theme |
+| `theme-look` (default) | follows your current Claude theme, light or dark: theme colours, a translucent veil (`none`, `light`, `medium`) instead of a solid band, cache drawings recoloured for light and dark and set in Agent Burn Windows' typeface (Segoe UI Variable), and an animated cat head as the cache mascot |
+| `ribbon-original` | Ribbon as it shipped (dark brown band, orange and yellow, cache card, its pixel robot), whatever your theme |
 
 In both looks, pressing **USAGE** folds and unfolds the cache card, and the **Burn** button sits at the
 right end of the band.

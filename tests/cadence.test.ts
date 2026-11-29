@@ -25,12 +25,13 @@ const start = async ($: any, on: any) => {
   await $.session.start({ surface: 'desktop', isInteractive: true, cwd: '/work' })
 }
 
-test('the ribbon look keeps the brown band, with grey button labels', { options: { look: 'ribbon-original' } }, async ($, on) => {
+test('the ribbon look keeps the brown band, its buttons on an inverseText patch', { options: { look: 'ribbon-original' } }, async ($, on) => {
   await start($, on)
   const band = await $.ui.mount({ plugin: 'cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
   expect(JSON.stringify(await band.find({ type: 'Box' }))).toContain('#24221c')
+  const all = JSON.stringify(await band.find({ type: 'Box' }))
+  expect(all).toContain('"backgroundColor":"inverseText"')
   const burn = JSON.stringify(await band.find({ type: 'Button' }))
-  expect(burn).toContain('#8d8775')
   expect(burn).not.toContain('#e8e2d2')
   await band.unmount()
 })

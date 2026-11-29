@@ -1,6 +1,6 @@
 {
   "name": "cadence",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "A band above the prompt: how much of your 5-hour and 7-day usage is left, when each resets, and whether the prompt cache is warm or cold, plus a Burn button that opens Agent Burn Windows for history and projection graphs. A fork of Ribbon by Jay E / RoboNuggets.",
   "author": { "name": "Olivier BERTHIER Msc" },
   "license": "MIT",
