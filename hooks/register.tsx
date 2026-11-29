@@ -181,7 +181,10 @@ export const register: Register = (on, options) => {
       <Box key="burn" flexShrink={0} alignItems="flex-start" marginRight={1}>
         <Button
           key="burn-open"
-          label="Burn"
+          // A flame, not the word: two columns wide whatever the theme's font, so
+          // the button never gets clipped at the end of a full row. (A Button
+          // takes text only; an image cannot be pressed.)
+          label={'\u{1F525}'}
           onPress={async () => {
             try {
               const r = await $.process.run(toggleArgv(), { env: toggleEnv(appPath), timeoutMs: 15_000 })

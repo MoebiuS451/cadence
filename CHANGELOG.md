@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.12 — 2026-11-29
+
+- The Burn button shows a flame instead of the word: two columns wide whatever the theme's font, so it is no
+  longer clipped to "Bu" at the end of a full row. A button takes text only, so the app's own icon cannot be used.
+
 ## 0.5.11 — 2026-11-29
 
 - Plugin icon: the cat in orange on a light ground (`.claude-plugin/icon.png`, 512 px).
