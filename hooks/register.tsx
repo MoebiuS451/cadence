@@ -173,31 +173,24 @@ export const register: Register = (on, options) => {
     const MUTED = pal.muted
     const EMPTY = pal.empty
     const COLORS: Record<string, string> = { seven_day: pal.sevenDay, five_hour: pal.fiveHour }
-    // The desktop draws a plain Button's label in its own theme colour, whatever
-    // the Text asks for: on Ribbon's brown band a light theme's dark label
-    // vanished. Ribbon's look draws its buttons as Ribbon drew Show / Hide: a
-    // native button with its own frame, readable in either theme.
-    const native = look === 'ribbon'
+    // Both buttons are the app's own buttons, as Ribbon drew Show / Hide: the
+    // label in the theme's font and colours, no styling of ours. (Under a light
+    // theme they fade on Ribbon's brown band, as Ribbon's own button did.)
     // Burn: opens or restores Agent Burn Windows, the next press minimizes it.
     const burn = showBurn ? (
       <Box key="burn" flexShrink={0} alignItems="flex-start" marginRight={1}>
-        <Box>
-          <Button
-            key="burn-open"
-            label="Burn"
-            plain={native ? undefined : true}
-            onPress={async () => {
-              try {
-                const r = await $.process.run(toggleArgv(), { env: toggleEnv(appPath), timeoutMs: 15_000 })
-                if (r.exitCode !== 0) $.ui.toast('Agent Burn Windows not found: check the agentBurnPath setting')
-              } catch {
-                $.ui.toast('Agent Burn Windows could not be started on this machine')
-              }
-            }}
-          >
-            {native ? null : <Text color={TEXT} bold>Burn</Text>}
-          </Button>
-        </Box>
+        <Button
+          key="burn-open"
+          label="Burn"
+          onPress={async () => {
+            try {
+              const r = await $.process.run(toggleArgv(), { env: toggleEnv(appPath), timeoutMs: 15_000 })
+              if (r.exitCode !== 0) $.ui.toast('Agent Burn Windows not found: check the agentBurnPath setting')
+            } catch {
+              $.ui.toast('Agent Burn Windows could not be started on this machine')
+            }
+          }}
+        />
       </Box>
     ) : null
     const list = await read($, windows)
@@ -318,13 +311,7 @@ export const register: Register = (on, options) => {
     // Ribbon's Show / Hide button (whose spot the Burn button takes).
     const foldLabel = Svg ? (
       <Box key="label" flexShrink={0} marginRight={isWide ? 2 : 3}>
-        {native ? (
-          <Button key="cache-fold" label="USAGE" onPress={toggle} />
-        ) : (
-          <Button key="cache-fold" label="USAGE" plain onPress={toggle}>
-            <Text color={TEXT} bold>USAGE</Text>
-          </Button>
-        )}
+        <Button key="cache-fold" label="USAGE" onPress={toggle} />
       </Box>
     ) : label
     const grow = <Box key="grow" flexGrow={1} />

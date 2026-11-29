@@ -257,35 +257,30 @@ export const catShapes = (x: number, y: number, size: number, mode: Mode): strin
       `</g>`
     )
   }
-  // Cold: still, pale, inside a rounded ice block with icicles and one twinkle.
-  const u = size / 12.2
-  const ice = mix(HUE.cold, '#ffffff', 0.5)
-  const ox = x + 1.6 * u
-  const oy = y + 1.6 * u
-  const bx = -1.2 * u
-  const by = -1.2 * u
-  const bw = 10.4 * u
-  const bh = 9.4 * u
-  // The cat fills most of the block, in the full ice hue and a heavier line than
-  // the warm one, so it still reads as a cat behind the ice at 26 px. No glints
-  // across it: they crossed its ears.
-  const cw = 9 * u
-  const ch = (cw * CAT_BOX.h) / CAT_BOX.w
-  let s = `<g transform="translate(${ox} ${oy})">`
-  s += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="${1.5 * u}" fill="${HUE.cold}" fill-opacity=".22" stroke="${ice}" stroke-width="${0.38 * u}"/>`
-  s += cat(bx + (bw - cw) / 2, by + (bh - ch) / 2, cw, HUE.cold, false, 62)
-  for (const ix of [1.4, 4.4, 7.2]) {
-    const tx = bx + ix * u
-    const ty = by + bh
-    s += `<path d="M${tx} ${ty}h${0.9 * u}l${-0.45 * u} ${1.5 * u}z" fill="${ice}"/>`
-  }
-  const sx = bx + bw - 0.2 * u
-  const sy = by + 0.2 * u
-  const r = 1.1 * u
-  s +=
-    `<path d="M${sx} ${sy - r}L${sx + 0.25 * r} ${sy - 0.25 * r}L${sx + r} ${sy}L${sx + 0.25 * r} ${sy + 0.25 * r}L${sx} ${sy + r}L${sx - 0.25 * r} ${sy + 0.25 * r}L${sx - r} ${sy}L${sx - 0.25 * r} ${sy - 0.25 * r}z" fill="#fff">` +
-    `<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.55;0.7;0.85;1" dur="2.8s" repeatCount="indefinite"/></path>`
-  return s + '</g>'
+  // Cold: no ice block (it made the cat unreadable at 26 px). The cat sleeps, in
+  // the ice blue: it breathes slowly and three Zs rise and fade above its right ear.
+  const u = size / 10
+  const w = 7.4 * u
+  const h = (w * CAT_BOX.h) / CAT_BOX.w
+  const ox = x + 0.2 * u
+  const oy = y + size - h - 0.5 * u
+  const breathe = 'calcMode="spline" keyTimes="0;0.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"'
+  const bx = ox + w / 2
+  const by = oy + h
+  let s =
+    `<g><animateTransform attributeName="transform" type="matrix"` +
+    ` values="1 0 0 1 0 0;1 0 0 1.05 0 ${-0.05 * by};1 0 0 1 0 0" dur="3.6s" repeatCount="indefinite" ${breathe}/>` +
+    cat(ox, oy, w, HUE.cold, false, 60) +
+    `</g>`
+  // A Z as one stroked path, `z` pixels wide, top-left at zx, zy.
+  const zee = (zx: number, zy: number, z: number, begin: number) =>
+    `<path d="M${zx} ${zy}h${z}l${-z} ${z}h${z}" fill="none" stroke="${HUE.cold}" stroke-width="${Math.max(1, z * 0.22)}"` +
+    ` stroke-linecap="round" stroke-linejoin="round" opacity="0">` +
+    `<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2;0.7;1" dur="3.6s" begin="${begin}s" repeatCount="indefinite"/>` +
+    `<animateTransform attributeName="transform" type="translate" values="0 ${0.6 * u};0 ${-0.6 * u}" dur="3.6s" begin="${begin}s" repeatCount="indefinite"/>` +
+    `</path>`
+  s += zee(x + 6.8 * u, y + 3.4 * u, 1.1 * u, 0) + zee(x + 7.5 * u, y + 2.1 * u, 1.3 * u, 1.2) + zee(x + 8.2 * u, y + 0.7 * u, 1.5 * u, 2.4)
+  return s
 }
 
 /** Which mascot: Ribbon's robot in Ribbon's look, Olivier's cat in the theme look. */

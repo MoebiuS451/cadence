@@ -12,7 +12,7 @@ de projection.
 
 | Apparence | Rendu |
 |---|---|
-| `theme-look` (par défaut) | suit votre thème Claude actuel, clair ou sombre : couleurs du thème, voile translucide (`none`, `light`, `medium`) au lieu d'un bandeau plein, dessins du cache recolorés pour le clair et le sombre, dans la police d'Agent Burn Windows (Segoe UI Variable), et une tête de chat animée comme mascotte du cache |
+| `theme-look` (par défaut) | suit votre thème Claude actuel, clair ou sombre : couleurs du thème, voile translucide (`none`, `light`, `medium`) au lieu d'un bandeau plein, dessins du cache recolorés pour le clair et le sombre, dans la police d'Agent Burn Windows (Segoe UI Variable), et une tête de chat animée comme mascotte du cache, endormie quand le cache est froid |
 | `ribbon-original` | Ribbon tel qu'il était livré (bandeau brun foncé, orange et jaune, carte du cache, son robot pixel), quel que soit le thème |
 
 Dans les deux apparences, **USAGE** plie et déplie la carte du cache, et le bouton **Burn** se trouve au bout

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.10 — 2026-11-29
+
+- `theme-look`: when the cache is cold the cat sleeps, in ice blue, breathing slowly with three Zs rising
+  above its ear; no ice block, which made the 26 px icon unreadable. `ribbon-original` keeps Ribbon's frozen
+  robot.
+- USAGE and Burn are the app's own buttons in both looks, with no styling of ours, as Ribbon drew Show / Hide.
+  Under a light theme they fade on Ribbon's brown band, as Ribbon's own button did; `theme-look` is the default.
+
 ## 0.5.9 — 2026-11-29
 
 - `ribbon-original`: USAGE and Burn are native buttons, drawn as Ribbon drew its Show / Hide button (no
