@@ -3,8 +3,8 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { CacheFacts, Fold, Window } from '../types'
 import {
-  HUE, INK, ROBO_SIZE, TTL_MIN, TTL_MS, WORD,
-  bandPx, cardSvg, chipSvg, costOf, familyOf, fmtIdle, kindOf, mineModel, roboSvg, usd,
+  HUE, INK, CAT_SIZE, TTL_MIN, TTL_MS, WORD,
+  bandPx, cardSvg, chipSvg, costOf, familyOf, fmtIdle, kindOf, mineModel, catSvg, usd,
 } from './cache-art'
 import type { CacheView } from './cache-art'
 import { paletteOf, themeSvg, toggleArgv, toggleEnv } from './look'
@@ -20,8 +20,8 @@ import type { LookName, VeilName } from './look'
 // dot-matrix bars. Shows how much of each usage window is LEFT, 7-day first, then
 // 5-hour; 7D is orange, 5H is yellow; a window under 15% adds a bold LOW.
 //
-// After the first reply it also shows the prompt cache: WARM (red, Robo bobbing)
-// for an hour after the last request, then COLD (blue, Robo frozen) with what the
+// After the first reply it also shows the prompt cache: WARM (red, the cat bobbing)
+// for an hour after the last request, then COLD (blue, the cat frozen) with what the
 // next message costs to re-cache. Hide / Show folds the card; warm starts folded,
 // cold starts open, and a choice holds until the cache flips. Zero token cost:
 // it reads the engine's own figures and draws.
@@ -289,7 +289,7 @@ export const register: Register = (on, options) => {
 
     const badge = Svg
       ? [
-          <Svg key="robo" source={skin(roboSvg(mode))} alt={cold ? 'Robo, frozen' : 'Robo, bobbing'} width={ROBO_SIZE} height={ROBO_SIZE} isInteractive />,
+          <Svg key="cat" source={skin(catSvg(mode))} alt={cold ? 'Cat, frozen' : 'Cat, bobbing'} width={CAT_SIZE} height={CAT_SIZE} isInteractive />,
           <Text key="gap"> </Text>,
           (() => {
             const c = chipSvg(mode)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.7 — 2026-11-29
+
+- Ribbon's pixel robot is replaced by a cat head drawn from Olivier's vector cat (variant B): it bobs with
+  a flicking ear and twitching whiskers while the cache is warm, and sits frozen in the ice block when cold.
+  Strokes are thicker than the source so the lines hold at 26 px.
+
 ## 0.5.6 — 2026-11-29
 
 - `ribbon-original`: the USAGE and Burn labels use Ribbon's mid grey. The desktop draws a native button
