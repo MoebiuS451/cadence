@@ -9,7 +9,7 @@ and when each window resets, whether the prompt cache is warm or cold, and what 
 cost to re-cache. A **Burn** button opens [Agent Burn Windows](#1-agent-burn-windows-optional-install-it-first)
 for history and projection graphs.
 
-![The band in the theme look: warm cache above the prompt, cold cache with the card unfolded, and a light theme with a low 5-hour window](docs/preview.png?v=2026-11-30)
+![The band in the theme look on a light theme: warm cache above the prompt, then cold cache with the card unfolded; below, the dark theme with a cold cache and a low 5-hour window](docs/preview.png?v=2026-11-30b)
 
 Cadence builds on [Ribbon](https://github.com/robonuggets/ribbon) by Jay E / RoboNuggets: it starts from
 Ribbon's code and adds its own look, a cat mascot and the Burn button (see [Based on Ribbon](#based-on-ribbon)).
