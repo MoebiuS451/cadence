@@ -10,6 +10,8 @@ le prochain message pour le recharger. Un bouton **Burn** ouvre
 [Agent Burn Windows](#1-agent-burn-windows-facultatif-à-installer-dabord) pour l'historique et les graphes
 de projection.
 
+![Le bandeau en apparence theme-look : cache chaud au-dessus du prompt, cache froid avec la carte dépliée, et thème clair avec la fenêtre de 5 heures presque épuisée](docs/preview.png?v=2026-11-30)
+
 Cadence s'appuie sur [Ribbon](https://github.com/robonuggets/ribbon) de Jay E / RoboNuggets : il part du code
 de Ribbon et y ajoute sa propre apparence, un chat pour mascotte et le bouton Burn (voir
 [Sur la base de Ribbon](#sur-la-base-de-ribbon)).
