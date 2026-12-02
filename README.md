@@ -38,22 +38,29 @@ Ribbon's code and adds its own look, a cat mascot and the Burn button (see [Cred
 ### From the MoebiuS451 marketplace (recommended)
 
 In the Claude desktop app (Code tab), where `/plugin` does not run: click **+** next to the prompt box, then
-**Plugins**, **Add marketplace** with `MoebiuS451/claude-plugins`, then **Add plugin** and pick **cadence**.
+**Plugins**, **Add marketplace** with `MoebiuS451/claude-plugins`, then **Add plugin** and pick **usage-cadence**.
 
 In a terminal:
 
 ```powershell
 claude plugin marketplace add MoebiuS451/claude-plugins
-claude plugin install cadence@moebius451
+claude plugin install usage-cadence@moebius451
 ```
 
 Then start a new session. Turn on automatic updates for the marketplace to get new versions.
 
 ### Earlier installs
 
-This repository was called `cadence` until 2026-12-02; GitHub redirects the old address. An install made with
-`cadence@cadence` (marketplace `MoebiuS451/cadence`) keeps updating. Do not install Cadence from both
-marketplaces at once: the two would draw two bands.
+Until 0.5.13 the plugin was called `cadence` (`cadence@cadence`, repository `MoebiuS451/cadence`). That install
+no longer updates. Replace it, then start a new session:
+
+```powershell
+claude plugin uninstall cadence@cadence
+claude plugin marketplace remove cadence
+claude plugin install usage-cadence@moebius451
+```
+
+Settings start again from their defaults.
 
 ### Agent Burn Windows (optional)
 
@@ -71,8 +78,7 @@ Without it, set `burnButton` to `false` to hide the button.
 
 ## Settings
 
-In the plugin's settings dialog, or `/plugin configure cadence@moebius451` in a terminal session
-(`cadence@cadence` for an earlier install).
+In the plugin's settings dialog, or `/plugin configure usage-cadence@moebius451` in a terminal session.
 
 | Setting | Values (default in bold) | What it does |
 | :-- | :-- | :-- |

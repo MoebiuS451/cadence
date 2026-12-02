@@ -1,13 +1,13 @@
 {
-  "name": "cadence",
+  "name": "usage-cadence",
   "owner": {
     "name": "Olivier BERTHIER Msc",
     "url": "https://github.com/MoebiuS451"
   },
-  "description": "Cadence, a Claude Code mod: usage and prompt-cache band with a Burn button for Agent Burn Windows.",
+  "description": "Claude Cadence, a Claude Code mod: usage and prompt-cache band with a Burn button for Agent Burn Windows.",
   "plugins": [
     {
-      "name": "cadence",
+      "name": "usage-cadence",
       "source": "./",
       "description": "Usage and prompt-cache band above the prompt, with a Burn button that opens Agent Burn Windows. A fork of Ribbon.",
       "author": {
@@ -15,7 +15,8 @@
         "url": "https://github.com/MoebiuS451"
       },
       "homepage": "https://github.com/MoebiuS451/claude-cadence",
-      "category": "productivity"
+      "category": "productivity",
+      "repository": "https://github.com/MoebiuS451/claude-cadence"
     }
   ]
 }

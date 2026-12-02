@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.14 — 2026-12-02
+
+- Renamed: the plugin and its marketplace are now `usage-cadence`, the repository `MoebiuS451/claude-cadence`
+  (a plugin name cannot start with `claude-`). Install it from the MoebiuS451 marketplace: `usage-cadence@moebius451`.
+- An install named `cadence@cadence` no longer updates: uninstall it, then install `usage-cadence`. The new name
+  starts from the default settings and an empty cache state.
+- `plugin.json` gains `homepage` and `repository`.
+
+## 0.5.13 — 2026-11-30
+
+- The release date closes the plugin description. First tag and GitHub release.
+
 ## 0.5.12 — 2026-11-29
 
 - The Burn button shows a flame instead of the word: two columns wide whatever the theme's font, so it is no

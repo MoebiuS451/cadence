@@ -32,9 +32,9 @@ const TIGHT_CELLS = 6
 /** How often the band redraws, so the countdown and the warm-to-cold flip stay current. */
 const TICK_MS = 30_000
 
-const windows = atom({ plugin: 'cadence', key: 'windows' } as const, [] as Window[])
-const cache = atom({ plugin: 'cadence', key: 'cache' } as const, null as CacheFacts | null)
-const fold = atom({ plugin: 'cadence', key: 'fold' } as const, null as Fold | null)
+const windows = atom({ plugin: 'usage-cadence', key: 'windows' } as const, [] as Window[])
+const cache = atom({ plugin: 'usage-cadence', key: 'cache' } as const, null as CacheFacts | null)
+const fold = atom({ plugin: 'usage-cadence', key: 'fold' } as const, null as Fold | null)
 
 const NAMES: Record<string, string> = { seven_day: '7D', five_hour: '5H', spend_limit: 'SPEND' }
 const ORDER: Record<string, number> = { seven_day: 0, five_hour: 1 }

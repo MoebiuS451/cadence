@@ -27,7 +27,7 @@ const start = async ($: any, on: any) => {
 
 test('the ribbon look keeps the brown band, its buttons as the app draws them', { options: { look: 'ribbon-original' } }, async ($, on) => {
   await start($, on)
-  const band = await $.ui.mount({ plugin: 'cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
+  const band = await $.ui.mount({ plugin: 'usage-cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
   expect(JSON.stringify(await band.find({ type: 'Box' }))).toContain('#24221c')
   const burn = await band.find({ key: 'burn-open' })
   expect(burn?.props.plain).toBeUndefined()
@@ -37,14 +37,14 @@ test('the ribbon look keeps the brown band, its buttons as the app draws them', 
 
 test('theme-look is the default', async ($, on) => {
   await start($, on)
-  const band = await $.ui.mount({ plugin: 'cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
+  const band = await $.ui.mount({ plugin: 'usage-cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
   expect(JSON.stringify(await band.find({ type: 'Box' }))).not.toContain('#24221c')
   await band.unmount()
 })
 
 test('the theme look drops the brown band for a light veil and theme colours', { options: { look: 'theme-look' } }, async ($, on) => {
   await start($, on)
-  const band = await $.ui.mount({ plugin: 'cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
+  const band = await $.ui.mount({ plugin: 'usage-cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
   const all = JSON.stringify(await band.find({ type: 'Box' }))
   expect(all).not.toContain('#24221c')
   expect(all).toContain('#8080801a')
@@ -59,7 +59,7 @@ test('the Burn button sits in the band and toggles Agent Burn Windows through Po
     return { value: { exitCode: 0, stdout: 'opened', stderr: '', isStdoutTruncated: false, isStderrTruncated: false } }
   })
   await start($, on)
-  const band = await $.ui.mount({ plugin: 'cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
+  const band = await $.ui.mount({ plugin: 'usage-cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
   expect(JSON.stringify(await band.find({ type: 'Box' }))).toContain('\u{1F525}')
   await band.press({ key: 'burn-open' })
   expect(calls.length).toBe(1)
@@ -72,7 +72,7 @@ test('the Burn button sits in the band and toggles Agent Burn Windows through Po
 
 test('the Burn button can be turned off', { options: { burnButton: false } }, async ($, on) => {
   await start($, on)
-  const band = await $.ui.mount({ plugin: 'cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
+  const band = await $.ui.mount({ plugin: 'usage-cadence', surface: 'desktop', component: 'AbovePrompt', props: PROPS })
   expect(JSON.stringify(await band.find({ type: 'Box' }))).not.toContain('\u{1F525}')
   await band.unmount()
 })

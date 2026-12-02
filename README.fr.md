@@ -43,13 +43,13 @@ de Ribbon et y ajoute sa propre apparence, un chat pour mascotte et le bouton Bu
 
 Dans l'app Claude desktop (onglet Code), où `/plugin` ne fonctionne pas : cliquer sur **+** à côté de la zone
 de saisie, puis **Plugins**, **Add marketplace** avec `MoebiuS451/claude-plugins`, puis **Add plugin** et
-choisir **cadence**.
+choisir **usage-cadence**.
 
 Dans un terminal :
 
 ```powershell
 claude plugin marketplace add MoebiuS451/claude-plugins
-claude plugin install cadence@moebius451
+claude plugin install usage-cadence@moebius451
 ```
 
 Puis ouvrir une nouvelle session. Activer les mises à jour automatiques de la marketplace pour recevoir les
@@ -57,9 +57,16 @@ nouvelles versions.
 
 ### Installations antérieures
 
-Ce dépôt s'appelait `cadence` jusqu'au 2026-12-02 ; GitHub redirige l'ancienne adresse. Une installation
-faite avec `cadence@cadence` (marketplace `MoebiuS451/cadence`) continue de se mettre à jour. Ne pas installer
-Cadence depuis les deux marketplaces à la fois : on aurait deux bandeaux.
+Jusqu'à la 0.5.13, le plugin s'appelait `cadence` (`cadence@cadence`, dépôt `MoebiuS451/cadence`). Cette
+installation ne se met plus à jour. La remplacer, puis ouvrir une nouvelle session :
+
+```powershell
+claude plugin uninstall cadence@cadence
+claude plugin marketplace remove cadence
+claude plugin install usage-cadence@moebius451
+```
+
+Les réglages repartent de leurs valeurs par défaut.
 
 ### Agent Burn Windows (facultatif)
 
@@ -78,8 +85,7 @@ Sans elle, passer `burnButton` à `false` pour masquer le bouton.
 
 ## Réglages
 
-Dans la boîte de réglages du plugin, ou `/plugin configure cadence@moebius451` dans une session terminal
-(`cadence@cadence` pour une installation antérieure).
+Dans la boîte de réglages du plugin, ou `/plugin configure usage-cadence@moebius451` dans une session terminal.
 
 | Réglage | Valeurs (défaut en gras) | Effet |
 | :-- | :-- | :-- |

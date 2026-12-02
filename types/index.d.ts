@@ -13,6 +13,6 @@ export type Fold = { mode: 'warm' | 'cold'; open: boolean }
 
 declare module 'claude-code' {
   interface PluginState {
-    'cadence': { windows: Window[]; cache: CacheFacts | null; fold: Fold | null }
+    'usage-cadence': { windows: Window[]; cache: CacheFacts | null; fold: Fold | null }
   }
 }
