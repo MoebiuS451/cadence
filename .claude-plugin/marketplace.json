@@ -4,7 +4,7 @@
     "name": "Olivier BERTHIER Msc",
     "url": "https://github.com/MoebiuS451"
   },
-  "description": "Claude Cadence, a Claude Code mod: usage and prompt-cache band with a Burn button for Agent Burn Windows.",
+  "description": "Usage Cadence, a Claude Code mod: usage and prompt-cache band with a Burn button for Agent Burn Windows.",
   "plugins": [
     {
       "name": "usage-cadence",
@@ -14,9 +14,9 @@
         "name": "Olivier BERTHIER Msc",
         "url": "https://github.com/MoebiuS451"
       },
-      "homepage": "https://github.com/MoebiuS451/claude-cadence",
+      "homepage": "https://github.com/MoebiuS451/claude-usage-cadence",
       "category": "productivity",
-      "repository": "https://github.com/MoebiuS451/claude-cadence"
+      "repository": "https://github.com/MoebiuS451/claude-usage-cadence"
     }
   ]
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.15 — 2026-12-02
+
+- Repository renamed `MoebiuS451/claude-usage-cadence` (repositories start with their target, the plugin name
+  drops it); GitHub redirects the earlier addresses. Display name: Usage Cadence. No change to the code or the
+  settings.
+
 ## 0.5.14 — 2026-12-02
 
 - Renamed: the plugin and its marketplace are now `usage-cadence`, the repository `MoebiuS451/claude-cadence`

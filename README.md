@@ -2,7 +2,7 @@ English | [Français](README.fr.md)
 
 <img src=".claude-plugin/icon.png" alt="Cadence's cat" width="96" align="right">
 
-# Cadence
+# Usage Cadence
 
 A Claude Code mod: a band above the prompt that shows how much of your 7-day and 5-hour usage is left and
 when each window resets, whether the prompt cache is warm or cold, and what the next message would cost to
@@ -135,5 +135,5 @@ claude plugin validate .
 claude plugin test .
 ```
 
-`tools/banner-light.html` (and `banner.html`, dark) render the social preview banner (`docs/social-preview.png`, light; earlier and dark versions kept beside it), at 1280 x 640 by Edge
+`tools/banner-light.html` (and `banner.html`, dark) render the social preview banner (`docs/social-preview.png`, light; earlier versions kept beside it), at 1280 x 640 by Edge
 headless. Versioning: only the build number moves until the project is finished (0.5.0, 0.5.1, 0.5.2…).

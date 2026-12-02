@@ -2,7 +2,7 @@
 
 <img src=".claude-plugin/icon.png" alt="Le chat de Cadence" width="96" align="right">
 
-# Cadence
+# Usage Cadence
 
 Un mod Claude Code : un bandeau au-dessus du prompt qui montre ce qui reste de vos quotas sur 7 jours et sur
 5 heures, quand chaque fenêtre se réinitialise, si le cache du prompt est chaud ou froid, et ce que coûterait
@@ -143,6 +143,6 @@ claude plugin validate .
 claude plugin test .
 ```
 
-`tools/banner-light.html` (et `banner.html`, sombre) produisent la bannière de partage (`docs/social-preview.png`, claire ; versions antérieure et sombre conservées à côté), rendue en 1280 x 640 par Edge
+`tools/banner-light.html` (et `banner.html`, sombre) produisent la bannière de partage (`docs/social-preview.png`, claire ; versions antérieures conservées à côté), rendue en 1280 x 640 par Edge
 sans tête. Versions : seul le numéro de build avance tant que le projet n'est pas finalisé (0.5.0, 0.5.1,
 0.5.2…).
