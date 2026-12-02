@@ -2,36 +2,62 @@ English | [Français](README.fr.md)
 
 <img src=".claude-plugin/icon.png" alt="Cadence's cat" width="96" align="right">
 
-# cadence
+# Cadence
 
-A Claude Code mod: a band above the prompt that shows how much of your 7-day and 5-hour usage is left
-and when each window resets, whether the prompt cache is warm or cold, and what the next message would
-cost to re-cache. A **Burn** button opens [Agent Burn Windows](#1-agent-burn-windows-optional-install-it-first)
-for history and projection graphs.
+A Claude Code mod: a band above the prompt that shows how much of your 7-day and 5-hour usage is left and
+when each window resets, whether the prompt cache is warm or cold, and what the next message would cost to
+re-cache. A **Burn** button opens [Agent Burn Windows](#agent-burn-windows-optional) for history and
+projection graphs.
+
+Part of the [MoebiuS451 mods](https://github.com/MoebiuS451/claude-plugins): one marketplace for Cadence and
+the animated desktop backgrounds.
 
 ![The band in the theme look on a light theme: warm cache above the prompt, then cold cache with the card unfolded; below, the dark theme with a cold cache and a low 5-hour window](docs/preview.png?v=2026-11-30b)
 
 Cadence builds on [Ribbon](https://github.com/robonuggets/ribbon) by Jay E / RoboNuggets: it starts from
-Ribbon's code and adds its own look, a cat mascot and the Burn button (see [Based on Ribbon](#based-on-ribbon)).
+Ribbon's code and adds its own look, a cat mascot and the Burn button (see [Credits and licence](#credits-and-licence)).
+
+## What it does
+
+- **Usage**: the 7-day and 5-hour windows as dots, the share left and the time to each reset.
+- **Prompt cache**: WARM with the minutes left, or COLD once the cache has expired, with the estimated cost of
+  re-caching the conversation on the next message. The cat bobs while the cache is warm and sleeps when it is
+  cold.
+- **USAGE** folds and unfolds the cache card (graphs and cost columns).
+- **Burn** (🔥, a flame so it fits any theme's font) opens, restores or minimizes Agent Burn Windows.
 
 ## Looks
 
 | Look | What you get |
-|---|---|
-| `theme-look` (default) | follows your current Claude theme, light or dark: theme colours, a translucent veil (`none`, `light`, `medium`) instead of a solid band, cache drawings recoloured for light and dark and set in Agent Burn Windows' typeface (Segoe UI Variable), and an animated cat head as the cache mascot, asleep when the cache is cold |
+| :-- | :-- |
+| `theme-look` (default) | Follows your current Claude theme, light or dark: theme colours, a translucent veil instead of a solid band, cache drawings recoloured for light and dark, set in Agent Burn Windows' typeface (Segoe UI Variable), and the animated cat |
 | `ribbon-original` | Ribbon's original look (dark brown band, orange and yellow, cache card, its pixel robot), kept as a tribute |
 
-In both looks, pressing **USAGE** folds and unfolds the cache card, and the **Burn** button sits at the
-right end of the band. It shows a flame (🔥) rather than the word, so it fits whatever the theme's font.
+## Install
 
-Settings: `look`, `veil`, `burnButton`, `agentBurnPath` (the plugin's config menu, or
-`/plugin configure cadence@cadence` in a terminal session).
+### From the MoebiuS451 marketplace (recommended)
 
-## Install (per machine)
+In the Claude desktop app (Code tab), where `/plugin` does not run: click **+** next to the prompt box, then
+**Plugins**, **Add marketplace** with `MoebiuS451/claude-plugins`, then **Add plugin** and pick **cadence**.
 
-### 1. Agent Burn Windows (optional, install it first)
+In a terminal:
 
-The **Burn** button only opens another app; Cadence draws no graphs itself. If you want it, install
+```powershell
+claude plugin marketplace add MoebiuS451/claude-plugins
+claude plugin install cadence@moebius451
+```
+
+Then start a new session. Turn on automatic updates for the marketplace to get new versions.
+
+### Earlier installs
+
+This repository was called `cadence` until 2026-12-02; GitHub redirects the old address. An install made with
+`cadence@cadence` (marketplace `MoebiuS451/cadence`) keeps updating. Do not install Cadence from both
+marketplaces at once: the two would draw two bands.
+
+### Agent Burn Windows (optional)
+
+The **Burn** button only opens another app; Cadence draws no history graphs itself. If you want it, install
 **Agent Burn Windows** before Cadence:
 [scarlabeboy/agent-burn-windows-wsl — Releases](https://github.com/scarlabeboy/agent-burn-windows-wsl/releases)
 (MIT). Run its Windows installer; it goes to `%LOCALAPPDATA%\Agent Burn Windows\` by default, which is where
@@ -43,36 +69,58 @@ history is only recorded while the app runs. It is maintained by its author, not
 
 Without it, set `burnButton` to `false` to hide the button.
 
-### 2. Cadence
+## Settings
 
-```powershell
-claude plugin marketplace add MoebiuS451/cadence
-claude plugin install cadence@cadence
-```
+In the plugin's settings dialog, or `/plugin configure cadence@moebius451` in a terminal session
+(`cadence@cadence` for an earlier install).
 
-Then start a new session.
+| Setting | Values (default in bold) | What it does |
+| :-- | :-- | :-- |
+| Band look (`look`) | **theme-look**, ribbon-original | theme-look follows your Claude theme, with the cat; ribbon-original is Ribbon's brown band with its robot. |
+| Band veil (`veil`) | none, **light**, medium | How opaque the band's background is in theme-look; none lets the app's panel show through. No effect in the terminal. |
+| Burn button (`burnButton`) | **on**, off | Shows the flame button that opens Agent Burn Windows; a second press minimizes it. Windows only. |
+| Agent Burn Windows path (`agentBurnPath`) | **empty** | Empty uses the installer's default location; otherwise the full path to `agent-burn-windows.exe`. |
 
 ## How it works
 
 The mod computes and downloads nothing: usage comes from Claude Code itself (`session.usage()`,
-`session.measure`). It reads no token and makes no network call. The only program it runs is PowerShell,
-when you press **Burn**, to open, restore or minimize the Agent Burn Windows window.
+`session.measure`). It reads no token and makes no network call.
+
+| Hook | Effect |
+| :-- | :-- |
+| `session.start` | Reads the current usage and redraws the band every tick, so the countdowns move. |
+| `classic.SessionStart` | On resume or fork, rebuilds the cache state from the time since the last reply; on clear or compact, resets it. |
+| `session.measure` | Keeps the usage windows and the context size up to date. |
+| `turn.step` | Notes the time of each main-thread request (not subagents'), to tell warm from cold. |
+| `turn.complete` | Updates the cache state and the cost estimate at the end of each turn. |
+| `ui.render` (`AbovePrompt`) | Draws the band and, unfolded, the cache card. |
+
+The only program it runs is PowerShell, when you press **Burn**, to open, restore or minimize the Agent Burn
+Windows window. No `eval`, no app or binary patching.
 
 Warm or cold is inferred from an assumed 60-minute cache lifetime, and costs come from a fixed price table
 (`hooks/cache-art.ts`). Both are estimates.
 
-## Based on Ribbon
+## Credits and licence
 
-Cadence is a fork of [Ribbon](https://github.com/robonuggets/ribbon) by Jay E / RoboNuggets (MIT). Ribbon
-had a single release, 1.0.0 (commit `eecb8f9`), and none since 2026-10-20. Cadence keeps its code and Git
-history, and keeps Ribbon's look as `ribbon-original`, as a tribute: the same band, with USAGE in place of
-Ribbon's Show / Hide button and Burn in its spot.
+Cadence is a fork of [Ribbon](https://github.com/robonuggets/ribbon) by Jay E / RoboNuggets (MIT). Ribbon had
+a single release, 1.0.0 (commit `eecb8f9`), and none since 2026-10-20. Cadence keeps its code and Git history,
+and keeps Ribbon's look as `ribbon-original`, as a tribute: the same band, with USAGE in place of Ribbon's
+Show / Hide button and Burn in its spot. Ribbon's original README is kept in
+[docs/README-ribbon.md](docs/README-ribbon.md).
 
 Agent Burn Windows is derived from [agent-burn](https://github.com/Melvynx/agent-burn) (Melvynx), itself
 derived from [ccusage](https://github.com/ccusage/ccusage).
 
-Ribbon's original README is kept in [docs/README-ribbon.md](docs/README-ribbon.md). Ribbon's MIT licence
-applies; Cadence's changes are released under the same licence.
+MIT: Ribbon's licence applies, and Cadence's changes are released under the same licence ([LICENSE](LICENSE)).
+
+## Other MoebiuS451 mods
+
+Animated backgrounds for the Claude desktop app, from the same marketplace:
+[Desktop Blue Marble](https://github.com/MoebiuS451/claude-desktop-blue-marble),
+[Desktop Event Horizon](https://github.com/MoebiuS451/claude-desktop-event-horizon),
+[Desktop FourFiveOne](https://github.com/MoebiuS451/claude-desktop-fourfiveone),
+[Desktop Matrix Rain](https://github.com/MoebiuS451/claude-desktop-matrix-rain).
 
 ## Development
 
@@ -81,4 +129,5 @@ claude plugin validate .
 claude plugin test .
 ```
 
-Versioning: only the build number moves until the project is finished (0.5.0, 0.5.1, 0.5.2…).
+`tools/banner.html` is the social preview banner (`docs/social-preview.png`), rendered at 1280 x 640 by Edge
+headless. Versioning: only the build number moves until the project is finished (0.5.0, 0.5.1, 0.5.2…).
