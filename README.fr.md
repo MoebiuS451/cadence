@@ -137,6 +137,6 @@ claude plugin validate .
 claude plugin test .
 ```
 
-`tools/banner.html` produit la bannière de partage (`docs/social-preview.png`), rendue en 1280 x 640 par Edge
+`tools/banner-light.html` (et `banner.html`, sombre) produisent la bannière de partage (`docs/social-preview.png`, claire ; versions antérieure et sombre conservées à côté), rendue en 1280 x 640 par Edge
 sans tête. Versions : seul le numéro de build avance tant que le projet n'est pas finalisé (0.5.0, 0.5.1,
 0.5.2…).

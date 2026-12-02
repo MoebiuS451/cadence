@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1280px;height:640px;overflow:hidden;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif;
+ background:radial-gradient(ellipse 70% 60% at 50% 38%,#fffdf9 0%,#f6f2ec 60%,#ece6dd 100%);color:#1c1916;position:relative}
+.cat{position:absolute;left:50%;top:44px;transform:translateX(-50%);filter:drop-shadow(0 2px 6px #cc636333)}
+h1{position:absolute;top:208px;width:100%;text-align:center;font:700 92px Georgia,"Times New Roman",serif;letter-spacing:1px}
+.sub{position:absolute;top:322px;width:100%;text-align:center;font:400 30px Georgia,serif;color:#5f574e}
+.tag{position:absolute;top:376px;width:100%;text-align:center;font-size:22px;color:#c0623a}
+.band{position:absolute;left:150px;width:980px;height:46px;border-radius:12px;display:flex;align-items:center;gap:18px;padding:0 12px;
+ font:600 15px "Cascadia Mono",Consolas,monospace}
+.dark{top:448px;background:#1f1c19e6;border:1px solid #3a342e;color:#a99f93}
+.light{top:516px;background:#f2eee8;border:1px solid #ddd5ca;color:#6d655c}
+.btn{border:1px solid currentColor;border-radius:6px;padding:4px 9px;font:700 13px "Segoe UI",sans-serif;opacity:.9}
+.dark .btn{color:#e8dfd3}.light .btn{color:#222}
+.k{font-weight:700}.dots{letter-spacing:-1px}.w{color:#cc6363}.o{color:#c9862f}.c{color:#6aaabd}
+.chip{border-radius:7px;padding:2px 8px;font-weight:700;color:#fff}
+.wbg{background:#cc6363}.cbg{background:#6aaabd}
+.fire{margin-left:auto;border:1px solid #6665;border-radius:7px;padding:2px 9px;font-size:15px}
+</style></head><body>
+<svg class="cat" width="190" height="155" viewBox="100 70 800 650" fill="none" stroke="#cc6363" stroke-width="44" stroke-linejoin="miter">
+<path d="M238 470L300 115L372 242"/><path d="M762 470L700 115L628 242"/><path d="M296 405H465M535 405H704"/>
+<path d="M417 497H583L500 678Z"/><path d="M122 522H376M174 598H407M247 670H435"/><path d="M624 522H878M593 598H826M565 670H753"/></svg>
+<h1>Cadence</h1>
+<div class="sub">Usage and prompt-cache band above the Claude Code prompt</div>
+<div class="tag">a Claude Code mod &nbsp;·&nbsp; light or dark, follows your theme</div>
+<div class="band dark"><span class="btn">USAGE</span>
+ <span><span class="k">7D</span> <span class="dots w">●●●●●●····</span> <span class="w k">62% left</span> · 2d 14h</span>
+ <span><span class="k">5H</span> <span class="dots o">●●●●●●●●··</span> <span class="o k">81% left</span> · 3h 12m</span>
+ <span class="chip wbg">WARM</span><span class="w k">53m left</span><span class="fire">🔥</span></div>
+<div class="band light"><span class="btn">USAGE</span>
+ <span><span class="k">7D</span> <span class="dots w">●●●●●●····</span> <span class="w k">62% left</span> · 2d 14h</span>
+ <span><span class="k">5H</span> <span class="dots o">●●●·······</span> <span class="o k">28% left</span> · 0h 47m</span>
+ <span class="chip cbg">COLD</span><span class="c k">re-cache ≈ $0.42</span><span class="fire">🔥</span></div>
+</body></html>

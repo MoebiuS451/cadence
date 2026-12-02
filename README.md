@@ -129,5 +129,5 @@ claude plugin validate .
 claude plugin test .
 ```
 
-`tools/banner.html` is the social preview banner (`docs/social-preview.png`), rendered at 1280 x 640 by Edge
+`tools/banner-light.html` (and `banner.html`, dark) render the social preview banner (`docs/social-preview.png`, light; earlier and dark versions kept beside it), at 1280 x 640 by Edge
 headless. Versioning: only the build number moves until the project is finished (0.5.0, 0.5.1, 0.5.2…).
